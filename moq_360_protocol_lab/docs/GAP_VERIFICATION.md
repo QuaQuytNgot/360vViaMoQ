@@ -4,7 +4,7 @@
 
 G1 asks whether eight correlated spatial Tracks miss a common viewport deadline or develop material completion skew under native independent Track scheduling. G2 asks whether a batch of native per-Track `REQUEST_UPDATE` messages creates a measurable interval during which the relay schedules with mixed old and new viewport priorities. Neither question assumes a protocol defect.
 
-**Current status: not verified.** The 54 planned repetitions in `results/GAP_VERIFY/gap_verify_summary.csv` are `NOT_RUN`. The current session could list the existing namespaces only through escalation and could not enter them: `sudo -n ip netns exec moq-p2-relay true` returned `sudo: a password is required`. No new controlled traffic was generated. Null fields in the summary mean unmeasured, never zero. The pinned relay binary also lacks the relay scheduler trace needed for G2.
+**Current status: instrumentation validated; native experiment not verified.** The 54 planned repetitions in `results/GAP_VERIFY/gap_verify_summary.csv` are `NOT_RUN`. `sudo -n true` returned `sudo: a password is required`; no controlled native measurement or classification was made. Null fields mean unmeasured, never zero. Reviewable observability patches for pinned moxygen, mvfst, and proxygen live in `relay_patches/`; their audit and limitations are in `docs/GAP_RELAY_INSTRUMENTATION.md`. The instrumented binary at `.relay-src/moqx/build/gap/moqx` passed an unshaped localhost trace smoke, which does not count toward the matrix. The per-run script rejects missing trace evidence.
 
 ## 2. Existing Evidence from P1/P2
 
@@ -84,6 +84,8 @@ The new code locally verifies deterministic configuration, manifest construction
 
 **G2: unclassified.** `G2_CONTROL_DATA_SEPARATION_OBSERVED`, `G2_MULTI_TRACK_NONATOMICITY_OBSERVED`, and `G2_APPLICATION_IMPACT_OBSERVED` cannot be assigned yes/no from this experiment. P2 separately observed ACK/receiver separation in a two-Track workload; it cannot establish the multi-Track relay scheduler interval requested here.
 
+**Protocol-extension decision: pending measurement.** None of `PROTOCOL_EXTENSION_NOT_JUSTIFIED`, `PROTOCOL_EXTENSION_WEAKLY_JUSTIFIED`, or `PROTOCOL_EXTENSION_WORTH_PROTOTYPING` is supported by zero valid GAP_VERIFY runs. Whether Completion Set / Viewport Epoch is worth prototyping remains unanswered; no extension was implemented.
+
 ## 13. Does the Evidence Justify a Protocol Extension?
 
 Undetermined. No valid comparison yet answers whether shorter Groups or guard priority provide nearly the same viewport deadline behavior, what bandwidth they cost, or whether higher update frequency helps. No protocol extension, custom scheduler, predictor, or wire message was implemented.
@@ -92,4 +94,4 @@ Undetermined. No valid comparison yet answers whether shorter Groups or guard pr
 
 Controlled G1 skew/deadline behavior, the relay's per-Track update-apply and scheduler-effect times, mixed-state duration, update-rate overlap, guard effectiveness, CPU/RSS correlation, and cross-implementation generality remain unknown. The current artifacts intentionally contain no plots, because plotting `NOT_RUN` rows would create apparent measurements. Generate plots only after valid run summaries are present.
 
-To run one condition when root access and relay instrumentation are available: `sudo scripts/run_gap_verify.sh --family G1 --name capacity_0.8 --rep 1`; then run `PYTHONPATH=src .venv/bin/python -m moq_360_protocol_lab.gap_verify aggregate --root results`. Preserve each run directory and stop a series at its first resource or instrumentation failure. G1-B must be launched only after examining G1-A.
+When the instrumented build and local trace smoke have passed, `sudo scripts/run_gap_matrix.sh` performs a network sanity probe, then planned G1, G2, and baseline qualification repetitions. It proceeds serially through the authoritative 54-run matrix only after those three qualify. The qualification repetitions count toward 54. It preserves run directories and stops on an invalid result or existing invalid attempt. Each run owns an instrumented relay process and only shapes `p2rels0` in the isolated relay namespace. G1-B remains a planned confirmation; interpret it after G1-A when reporting results.

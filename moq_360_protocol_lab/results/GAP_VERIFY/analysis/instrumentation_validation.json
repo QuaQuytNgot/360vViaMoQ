@@ -1,0 +1,37 @@
+{
+  "combined_patch_sha256": "ffc96e53a96a3de987c3b8482c38cbbdab2eecf0b652aeac8ea2a8a16ae3fe3d",
+  "instrumented_binary_sha256": "0194c0c8e609ae5bcba8f9da7fc2fccdc08ba5a1bce0d137d98da0ec971ddd79",
+  "moxygen_base_commit": "70d28f5e796018efb0f5138d538ac7388df72f4c",
+  "mvfst_base_commit": "4c2e15cb8e20ace5fd871f1d677177e4c87e0455",
+  "patch_sha256": {
+    "gap_moxygen_trace.patch": "7f6c6a2d77a1e3dc34ce4e226a4429025f3cec4eafa4f885b908084a9b10bc31",
+    "gap_mvfst_trace.patch": "d4b5e155337c594a64805526dd4c07aa58686fcbdd79e90dd230abf307668101",
+    "gap_proxygen_trace.patch": "ce3f8f981a668865787e76d191567fc4b64001ce6025886db7b3153003e64ef1"
+  },
+  "proxygen_base_commit": "ef867c24fd47289dfad7b83a6020edd924b5e38b",
+  "relay_base_commit": "502b6b8f9ddbf4e61f5efe41e92a3d1df40df3a6",
+  "scope": "Build and unshaped localhost observability smoke only; no controlled GAP_VERIFY measurement.",
+  "validation": {
+    "clock_alignment_spread_ns": 193,
+    "localhost_smoke": {
+      "clock_comparable": true,
+      "errors": [],
+      "event_counts": {
+        "FIRST_SCHEDULER_DECISION_NEW_STATE": 16,
+        "OBJECT_SUBMITTED_TO_TRANSPORT": 2816,
+        "REQUEST_OK_SENT": 16,
+        "SCHEDULER_SELECT": 8479,
+        "UPDATE_RECEIVED": 16,
+        "UPDATE_STATE_APPLIED": 16
+      },
+      "expected_changed_tracks": 16,
+      "sent_updates": 16,
+      "status": "PASS"
+    },
+    "localhost_smoke_report": "results/GAP_VERIFY/instrumentation_smoke/smoke_20260920T082309Z_6340819b/smoke_report.json",
+    "moq_forwarder_targeted": "4 passed",
+    "moq_session_targeted": "8 passed",
+    "moxygen_ctest": "2 passed",
+    "python_tests": "47 passed"
+  }
+}

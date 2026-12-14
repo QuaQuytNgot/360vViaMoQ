@@ -1,0 +1,266 @@
+{
+  "acked_updates": 0,
+  "artifacts_complete": true,
+  "clock_alignment": {
+    "comparable": true,
+    "realtime_minus_monotonic_spread_ns": 529,
+    "reason": "same-host CLOCK_MONOTONIC offset check",
+    "sources": [
+      {
+        "label": "clock_runner_before",
+        "monotonic_timestamp_ns": 491716173924618,
+        "realtime_timestamp_ns": 1789895656239738631,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 465
+      },
+      {
+        "label": "clock_runner_after",
+        "monotonic_timestamp_ns": 491738353056007,
+        "realtime_timestamp_ns": 1789895678418870337,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 790
+      },
+      {
+        "label": "clock_publisher",
+        "monotonic_timestamp_ns": 491716401832398,
+        "realtime_timestamp_ns": 1789895656467646331,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 417
+      },
+      {
+        "label": "clock_subscriber",
+        "monotonic_timestamp_ns": 491716894880614,
+        "realtime_timestamp_ns": 1789895656960694576,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 454
+      },
+      {
+        "label": "relay",
+        "monotonic_timestamp_ns": 491716461489873,
+        "realtime_timestamp_ns": 1789895656527303674,
+        "source": "C++_CLOCK_MONOTONIC",
+        "uncertainty_ns": 1000000
+      }
+    ],
+    "tolerance_ns": 5000000
+  },
+  "condition": {
+    "capacity_ratio": 0.8,
+    "confirmation": true,
+    "family": "G1",
+    "group_ms": 500,
+    "name": "set_size_12",
+    "rep": 3,
+    "viewport": [
+      "tile_8",
+      "tile_9",
+      "tile_10",
+      "tile_11",
+      "tile_16",
+      "tile_17",
+      "tile_18",
+      "tile_19",
+      "tile_20",
+      "tile_21",
+      "tile_22",
+      "tile_23"
+    ]
+  },
+  "control_ms": {
+    "max": null,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "n": 0,
+    "p95": null,
+    "stddev": null
+  },
+  "control_update_count": 0,
+  "failed_updates": 0,
+  "family": "G1",
+  "g1": {
+    "aggregate_goodput_mbps": 8.0,
+    "complete_groups": 16,
+    "cross_track_skew_ms": {
+      "max": 65.561203,
+      "mean": 59.9968084375,
+      "median": 60.660672,
+      "min": 48.145327,
+      "n": 16,
+      "p95": 65.561203,
+      "stddev": 5.086725669924127
+    },
+    "total_groups": 16,
+    "viewport_completion_latency_ms": {
+      "max": 3399.704701,
+      "mean": 2005.53271075,
+      "median": 1998.318254,
+      "min": 749.938615,
+      "n": 16,
+      "p95": 3399.704701,
+      "stddev": 805.5478706225779
+    },
+    "viewport_coverage_at_deadline": {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "n": 16,
+      "p95": 0.0,
+      "stddev": 0.0
+    },
+    "viewport_deadline_miss_ratio": 1.0,
+    "weakest_track_goodput_mbps": 0.431655
+  },
+  "guard_bytes": 0,
+  "guard_bytes_never_used": 0,
+  "guard_bytes_potentially_used_after_switch": 0,
+  "instrumentation_available": true,
+  "intended_updates": 0,
+  "max_concurrent_unresolved_epochs": 0,
+  "monitor_peak_relay_cpu_percent": 5.5,
+  "monitor_peak_relay_rss_bytes": 29569024,
+  "monitor_samples": 35,
+  "non_required_bytes": 0,
+  "old_state_object_count_status": "unsupported: JIT scheduler byte ranges lack Object boundaries",
+  "overfetch_ratio": 0.0,
+  "overlapping_update_count": 0,
+  "peak_outstanding_updates": 0,
+  "protocol_negotiation": {
+    "publisher": {
+      "alpn": "moqt-18",
+      "backend": "moqt18",
+      "negotiated_draft": 18,
+      "reason": null,
+      "relay": {
+        "address": "10.253.1.1",
+        "commit": null,
+        "implementation": null,
+        "path": "/moq-relay",
+        "port": 4433,
+        "version": null
+      },
+      "requested_draft": 18,
+      "success": true,
+      "transport": "raw_quic"
+    },
+    "subscriber": {
+      "alpn": "moqt-18",
+      "backend": "moqt18",
+      "negotiated_draft": 18,
+      "reason": null,
+      "relay": {
+        "address": "10.253.2.1",
+        "commit": null,
+        "implementation": null,
+        "path": "/moq-relay",
+        "port": 4433,
+        "version": null
+      },
+      "requested_draft": 18,
+      "success": true,
+      "transport": "raw_quic"
+    }
+  },
+  "received_object_count": 1920,
+  "receiver_effect_ms": null,
+  "relay_apply_ms": {
+    "max": null,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "n": 0,
+    "p95": null,
+    "stddev": null
+  },
+  "relay_receive_ms": {
+    "max": null,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "n": 0,
+    "p95": null,
+    "stddev": null
+  },
+  "relay_subgroup_stream_count": 1920,
+  "resource_errors": [],
+  "resource_health": {
+    "publisher": {
+      "cpu_percent": {
+        "max": 18.0,
+        "mean": 4.948571428571428,
+        "median": 4.6,
+        "min": 0.0,
+        "n": 35,
+        "p95": 9.0,
+        "stddev": 3.108278455670147
+      },
+      "rss_bytes": {
+        "max": 43466752,
+        "mean": 42846032.45714286,
+        "median": 42967040,
+        "min": 42500096,
+        "n": 35,
+        "p95": 43462656,
+        "stddev": 364819.1414892609
+      }
+    },
+    "relay": {
+      "cpu_percent": {
+        "max": 5.5,
+        "mean": 2.382857142857143,
+        "median": 1.5,
+        "min": 0.0,
+        "n": 35,
+        "p95": 5.5,
+        "stddev": 2.0488857393981843
+      },
+      "rss_bytes": {
+        "max": 29569024,
+        "mean": 26864493.714285713,
+        "median": 25104384,
+        "min": 24784896,
+        "n": 35,
+        "p95": 29569024,
+        "stddev": 1997504.738899018
+      }
+    },
+    "subscriber": {
+      "cpu_percent": {
+        "max": 17.0,
+        "mean": 6.114285714285715,
+        "median": 5.8,
+        "min": 0.0,
+        "n": 35,
+        "p95": 10.5,
+        "stddev": 3.4398309514843772
+      },
+      "rss_bytes": {
+        "max": 43409408,
+        "mean": 42032215.77142857,
+        "median": 42332160,
+        "min": 21995520,
+        "n": 35,
+        "p95": 43388928,
+        "stddev": 3509230.4968438935
+      }
+    }
+  },
+  "run_id": "run_20260920T091412Z_c4ec084f",
+  "scheduler_effect_ms": {
+    "max": null,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "n": 0,
+    "p95": null,
+    "stddev": null
+  },
+  "sent_updates": 0,
+  "status": "VALID",
+  "transitions": [],
+  "update_overlap_rejected": 0,
+  "useful_required_bytes": 8000000,
+  "valid": true,
+  "wire_throughput_mbps": 3.0887808174487983
+}

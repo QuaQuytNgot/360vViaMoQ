@@ -1,0 +1,47 @@
+# GAP_VERIFY relay instrumentation audit
+
+## Source identity and exact path
+
+The evaluated moqx relay is `.relay-src/moqx` at commit `502b6b8f9ddbf4e61f5efe41e92a3d1df40df3a6`. Its installed moxygen dependency resolves to source commit `70d28f5e796018efb0f5138d538ac7388df72f4c` (`.relay-src/moqx/build/default/CMakeCache.txt`, `MOQX_RESOLVED_MOXYGEN`). The moxygen superbuild pins mvfst at `4c2e15cb8e20ace5fd871f1d677177e4c87e0455` and proxygen at `ef867c24fd47289dfad7b83a6020edd924b5e38b`. The original dependency source lives in `/home/fil/.cache/moqx/cpm/moxygen/a2c1`; it is a build cache outside this repository. The instrumented copies are in `.relay-src/moqx/.scratch/`. Reviewable diffs: `relay_patches/gap_moxygen_trace.patch` (SHA-256 `7f6c6a2d77a1e3dc34ce4e226a4429025f3cec4eafa4f885b908084a9b10bc31`), `relay_patches/gap_mvfst_trace.patch` (SHA-256 `d4b5e155337c594a64805526dd4c07aa58686fcbdd79e90dd230abf307668101`), and `relay_patches/gap_proxygen_trace.patch` (SHA-256 `ce3f8f981a668865787e76d191567fc4b64001ce6025886db7b3153003e64ef1`).
+
+| Required observation | Exact source path and function | What the point proves |
+|---|---|---|
+| REQUEST_UPDATE parsed/dispatch | `moxygen/MoQSession.cpp`, `MoQSession::onRequestUpdate`, then `handleSubscribeRequestUpdate` | A valid update found its existing Track publisher. The message has passed the parser; this is the nearest clean receive point in moxygen. |
+| Subscriber Priority mutation | `moxygen/MoQSession.cpp`, `MoQSession::handleSubscribeRequestUpdate` | `trackPublisher->setSubPriority(*requestUpdate.priority)` is the actual request-state mutation. Record old and new around this call. |
+| Relay subscription handle update | `moxygen/MoQSession.cpp`, `TrackPublisherImpl::handleRequestUpdate`, then `moxygen/relay/MoQForwarder.cpp`, `MoQForwarder::Subscriber::requestUpdate` | The latter is later than priority mutation. It updates range/Forward and returns the application result; it is **not** a valid timestamp for priority application. |
+| Stream priority assignment | `moxygen/MoQSession.cpp`, `TrackPublisherImpl::beginSubgroup`, `stream.value()->setPriority(elementPriority(...))`; priority construction in `MoQSession::PublisherImpl::elementPriority` | Binds a new subgroup stream to a concrete subscriber priority and QUIC urgency/order. Existing streams are not retroactively assigned a new priority here. |
+| WebTransport to QUIC connection mapping | `proxygen/lib/http/webtransport/QuicWebTransport.cpp`, `QuicWebTransport::setWebTransportStreamPriority` | A successful priority call yields the WebTransport pointer, QUIC connection state pointer, and stream ID. This bridges moxygen Track events to mvfst packet scheduler events without changing either queue. |
+| Transport submission | `moxygen/MoQSession.cpp`, `StreamPublisherImpl::writeCurrentObject` → `writeToStream` → `writeHandle->writeStreamData` | This is enqueuing Object bytes with the transport, not wire delivery or peer ACK. |
+| Stream selected for packet data on evaluated mvfst listener | `quic/api/QuicPacketScheduler.cpp` in pinned mvfst, `StreamFrameScheduler::writeStreamsHelper` | After `peekNextScheduledID()` and a successful positive-byte `writeSingleStream`, records the connection state pointer and stream ID. This is the actual data-bearing priority-queue choice. Track metadata joins from the moxygen stream binding using connection ID and stream ID. |
+| Optional picoquic listener | `moxygen/openmoq/transport/pico/PicoWebTransportBase.cpp`, `PicoWebTransportBase::onJitProvideData` | A positive JIT dequeue is the corresponding selection point for a picoquic listener. It is not used by the current evaluated mvfst configuration. |
+| REQUEST_OK generated/queued | `moxygen/MoQSession.cpp`, `TrackPublisherImpl::handleRequestUpdate` calls `MoQSession::requestUpdateOk`; that function writes `REQUEST_OK` into the reply context and calls `ctx->flush()` | The point is local response submission, not receipt by the subscriber. Draft-18 may coalesce older updates; preserve every response event. |
+
+The first localhost smoke exposed that the evaluated listener uses mvfst by default: all control events appeared, while picoquic scheduler events were zero. That failed smoke is retained under `results/GAP_VERIFY/instrumentation_smoke/` and is not a measurement. Instrumentation was extended to mvfst's packet scheduler. Its queue choice is observed after positive packet bytes; the numeric priority is the successful stream-handle assignment recorded by moxygen, not a sample of every comparator operation.
+
+## Clock domain
+
+Python uses `time.monotonic_ns()`, which on this Linux host maps to `CLOCK_MONOTONIC`. The relay calls `clock_gettime(CLOCK_MONOTONIC)`. All endpoint and relay processes run on one host. A network namespace changes network interfaces and routing, not the monotonic clock. The runner and both endpoint processes record monotonic/realtime pairs. Each relay trace thread writes a `CLOCK_SAMPLE` pair. `clock_alignment.json` requires all four process sources and a realtime-minus-monotonic offset spread at most 5 ms before subtracting client and relay timestamps. If that check fails, cross-process latency fields remain null; relay-local ordering and spread remain usable. Realtime pairing is a diagnostic of clock domain consistency, not an NTP synchronization claim.
+
+## Causal interpretation
+
+`UPDATE_RECEIVED` precedes `UPDATE_STATE_APPLIED` for an accepted priority update. `REQUEST_OK_SENT` is local reply submission and may precede or follow the first data-bearing selection. `CONNECTION_BIND` maps a WebTransport pointer to its QUIC connection state pointer. A `SCHEDULER_SELECT` counts as a new-state effect only when its `(QUIC connection state, stream ID)` maps to a subgroup stream bound after the Track's priority mutation with the new subscriber priority. Selecting an older stream after mutation remains an old-priority selection. Joining only by Track or subscriber arrival would produce false effects. An update that has no later data-bearing selection has no observed scheduler-effect time and invalidates the G2 measurement; it is not assigned a zero or infinite latency.
+
+The mvfst packet scheduler identifies a selected stream and positive packet byte count; its byte range can span Objects. Its Object ID is therefore null. `OBJECT_SUBMITTED_TO_TRANSPORT` carries the Object ID at enqueue time and does not establish wire delivery. Its `payload_bytes` column is the submitted stream buffer length, including any framing; subscriber payload events remain the source for application goodput. `STREAM_PRIORITY_SET` records a successful priority assignment on the stream handle; `SCHEDULER_SELECT` is enriched from the corresponding `STREAM_BIND` only when that assignment matches.
+
+`old_state_bytes_*` sums JIT selected stream bytes on Tracks whose bound priority is the superseded subscriber priority. `old_viewport_bytes_*` counts received media from Tracks that left the viewport and has a different meaning. The JIT callback has no reliable Object boundary, so `old_state_objects_*` and a causal `T_receiver_effect` remain null instead of assigning a receiver Object to a scheduler decision without proof. `stale_bytes` uses the synthetic application deadline on received old-viewport media.
+
+## Change constraints and validation status
+
+The patches add observation calls and a per-thread append-only CSV sink. Priority arithmetic, queue order, stream creation, stream limits, Forward/FETCH handling, and write calls are unchanged. The sink uses a syscall per event and can add timing overhead; this is a measurement limitation to check in qualification. The run script records source patch and binary hashes in each run. The final instrumented build passed two moxygen CTest cases, eight targeted MoQSession tests, four targeted MoQForwarder tests, and 47 repository Python tests. The instrumented moqx binary SHA-256 is `0194c0c8e609ae5bcba8f9da7fc2fccdc08ba5a1bce0d137d98da0ec971ddd79`.
+
+The final unshaped localhost smoke passed on 16 changed Tracks: 16 `UPDATE_RECEIVED`, 16 `UPDATE_STATE_APPLIED`, 16 `REQUEST_OK_SENT`, 16 derived first new-state scheduler decisions, 8,479 direct mvfst `SCHEDULER_SELECT` events, and 2,816 Object submissions. The cross-process clock offset spread was 193 ns. Its raw evidence is `results/GAP_VERIFY/instrumentation_smoke/smoke_20260920T082309Z_6340819b/`. The analyzer correctly marks it `INVALID` as a controlled measurement because it has no shaped network or monitor. `results/GAP_VERIFY/analysis/instrumentation_validation.json` records hashes and validation counts. No native GAP_VERIFY qualification has run.
+
+To reconstruct the source overlay from the pinned dependency if the ignored scratch directory is removed:
+
+```bash
+mkdir -p .relay-src/moqx/.scratch/gap-moxygen-source
+cp -a /home/fil/.cache/moqx/cpm/moxygen/a2c1/. .relay-src/moqx/.scratch/gap-moxygen-source/
+git -C .relay-src/moqx/.scratch/gap-moxygen-source apply "$PWD/relay_patches/gap_moxygen_trace.patch"
+```
+
+After configuring the moxygen superbuild and before compiling, apply `gap_mvfst_trace.patch` to its pinned `_deps/mvfst-src` checkout and `gap_proxygen_trace.patch` to `_deps/proxygen-src`. The source build uses `CPM_moxygen_SOURCE` pointed at the moxygen overlay, then builds moqx with `MOQX_MOXYGEN_PREBUILT=OFF`, `CMAKE_PREFIX_PATH` pointed at the superbuild's `moxygen-install`, and the same `CPM_moxygen_SOURCE`. The measurement script requires `.relay-src/moqx/build/gap/moqx` from that install.

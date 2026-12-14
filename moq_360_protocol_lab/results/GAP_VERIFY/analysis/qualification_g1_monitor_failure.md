@@ -1,0 +1,5 @@
+# G1 qualification attempt on 2026-09-20
+
+Run `run_20260920T083444Z_2d5b25f1` is preserved as `INVALID`. Network sanity passed, both endpoints negotiated MoQ draft 18, payload integrity passed, relay instrumentation was present, and the run completed 16/16 required Groups. Its 35 monitor rows all report `publisher_alive=0` and `subscriber_alive=0`, with no CPU/RSS samples for either endpoint. The harness started the background monitor before assigning the publisher and subscriber PIDs; Bash copied empty PID variables into that background process. Therefore `monitor_ok` failed. This is a harness monitoring fault, not evidence of transport or protocol behavior.
+
+The monitor now starts after both endpoint processes. A fresh G1 qualification attempt must use a new run ID. The invalid directory remains unchanged and is still listed in aggregate attempts. The batch permits a retry of this one diagnosed run only with `--retry-diagnosed-monitor`; any later invalid run still stops the series for diagnosis.

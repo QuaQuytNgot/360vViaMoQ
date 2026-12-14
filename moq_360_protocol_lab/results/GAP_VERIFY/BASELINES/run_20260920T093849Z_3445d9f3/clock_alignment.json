@@ -1,0 +1,43 @@
+{
+  "comparable": true,
+  "realtime_minus_monotonic_spread_ns": 164,
+  "reason": "same-host CLOCK_MONOTONIC offset check",
+  "sources": [
+    {
+      "label": "clock_runner_before",
+      "monotonic_timestamp_ns": 493193530441071,
+      "realtime_timestamp_ns": 1789897133596255038,
+      "source": "python_CLOCK_MONOTONIC",
+      "uncertainty_ns": 469
+    },
+    {
+      "label": "clock_runner_after",
+      "monotonic_timestamp_ns": 493226694361172,
+      "realtime_timestamp_ns": 1789897166760175110,
+      "source": "python_CLOCK_MONOTONIC",
+      "uncertainty_ns": 368
+    },
+    {
+      "label": "clock_publisher",
+      "monotonic_timestamp_ns": 493193754908345,
+      "realtime_timestamp_ns": 1789897133820722320,
+      "source": "python_CLOCK_MONOTONIC",
+      "uncertainty_ns": 423
+    },
+    {
+      "label": "clock_subscriber",
+      "monotonic_timestamp_ns": 493194251135345,
+      "realtime_timestamp_ns": 1789897134316949325,
+      "source": "python_CLOCK_MONOTONIC",
+      "uncertainty_ns": 428
+    },
+    {
+      "label": "relay",
+      "monotonic_timestamp_ns": 493193824929265,
+      "realtime_timestamp_ns": 1789897133890743081,
+      "source": "C++_CLOCK_MONOTONIC",
+      "uncertainty_ns": 1000000
+    }
+  ],
+  "tolerance_ns": 5000000
+}

@@ -1,0 +1,6 @@
+{
+  "monotonic_timestamp_ns": 493231789172257,
+  "realtime_timestamp_ns": 1789897171854986240,
+  "source": "python_CLOCK_MONOTONIC",
+  "uncertainty_ns": 389
+}

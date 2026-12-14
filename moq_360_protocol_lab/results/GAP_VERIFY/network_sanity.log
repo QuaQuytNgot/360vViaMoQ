@@ -1,0 +1,8 @@
+{"duration_s": 46.965619894, "ended_ts_ns": 489117306469527, "goodput_bps": 8176193.583022571, "role": "client", "sent_bytes": 48000000, "started_ts_ns": 489070340849633}
+{"duration_s": 50.138742661, "ended_ts_ns": 489120509902057, "peer": "10.253.2.1", "received_bytes": 48000000, "role": "server", "started_ts_ns": 489070371159396}
+RTT probe (relay -> subscriber):
+PING 10.253.2.2 (10.253.2.2) 56(84) bytes of data.
+
+--- 10.253.2.2 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9011ms
+rtt min/avg/max/mdev = 30.050/30.093/30.113/0.016 ms

@@ -1,0 +1,2 @@
+qdisc tbf 1: root refcnt 13 rate 6400Kbit burst 64Kb lat 1s 
+qdisc netem 10: parent 1:1 limit 1000 delay 30ms

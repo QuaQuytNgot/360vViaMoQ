@@ -1,0 +1,396 @@
+{
+  "acked_updates": 16,
+  "artifacts_complete": true,
+  "clock_alignment": {
+    "comparable": true,
+    "realtime_minus_monotonic_spread_ns": 327,
+    "reason": "same-host CLOCK_MONOTONIC offset check",
+    "sources": [
+      {
+        "label": "clock_runner_before",
+        "monotonic_timestamp_ns": 493269521068981,
+        "realtime_timestamp_ns": 1789897209586882937,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 390
+      },
+      {
+        "label": "clock_runner_after",
+        "monotonic_timestamp_ns": 493302676852381,
+        "realtime_timestamp_ns": 1789897242742666525,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 577
+      },
+      {
+        "label": "clock_publisher",
+        "monotonic_timestamp_ns": 493269748139878,
+        "realtime_timestamp_ns": 1789897209813953828,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 430
+      },
+      {
+        "label": "clock_subscriber",
+        "monotonic_timestamp_ns": 493270241893958,
+        "realtime_timestamp_ns": 1789897210307707924,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 422
+      },
+      {
+        "label": "relay",
+        "monotonic_timestamp_ns": 493269818592094,
+        "realtime_timestamp_ns": 1789897209884405911,
+        "source": "C++_CLOCK_MONOTONIC",
+        "uncertainty_ns": 1000000
+      }
+    ],
+    "tolerance_ns": 5000000
+  },
+  "condition": {
+    "capacity_ratio": 0.8,
+    "family": "BASELINES",
+    "group_ms": 1000,
+    "guard": false,
+    "name": "native_1000",
+    "rep": 3,
+    "sequence": [
+      [
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        9,
+        10,
+        11,
+        12,
+        17,
+        18,
+        19,
+        20
+      ],
+      [
+        10,
+        11,
+        12,
+        13,
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19
+      ]
+    ],
+    "switch_ms": [
+      2375,
+      4375,
+      6375
+    ]
+  },
+  "control_ms": {
+    "max": 137.083425,
+    "mean": 89.776727875,
+    "median": 74.824768,
+    "min": 71.657149,
+    "n": 16,
+    "p95": 137.083425,
+    "stddev": 27.433255185075627
+  },
+  "control_update_count": 16,
+  "failed_updates": 0,
+  "family": "BASELINES",
+  "frequency_delivery_mode": null,
+  "g1": {
+    "aggregate_goodput_mbps": 8.0,
+    "complete_groups": 16,
+    "cross_track_skew_ms": {
+      "max": 10134.554606,
+      "mean": 1778.5411405,
+      "median": 37.148675,
+      "min": 19.472353,
+      "n": 16,
+      "p95": 10134.554606,
+      "stddev": 3765.121467057533
+    },
+    "total_groups": 16,
+    "viewport_completion_latency_ms": {
+      "max": 11158.722974,
+      "mean": 2823.1508089999998,
+      "median": 1067.8480355000002,
+      "min": 1052.270473,
+      "n": 16,
+      "p95": 11158.722974,
+      "stddev": 3758.30472803371
+    },
+    "viewport_coverage_at_deadline": {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "n": 16,
+      "p95": 0.0,
+      "stddev": 0.0
+    },
+    "viewport_deadline_miss_ratio": 1.0,
+    "weakest_track_goodput_mbps": 0.451128
+  },
+  "guard_bytes": 0,
+  "guard_bytes_never_used": 0,
+  "guard_bytes_potentially_used_after_switch": 0,
+  "harness_suppressed_updates": 0,
+  "instrumentation_available": true,
+  "intended_updates": 16,
+  "max_concurrent_unresolved_epochs": 3,
+  "monitor_peak_relay_cpu_percent": 7.7,
+  "monitor_peak_relay_rss_bytes": 36237312,
+  "monitor_samples": 53,
+  "non_required_bytes": 5393609,
+  "old_state_object_count_status": "unsupported: JIT scheduler byte ranges lack Object boundaries",
+  "overfetch_ratio": 0.3371005625,
+  "overlapping_update_count": 2,
+  "peak_outstanding_updates": 8,
+  "protocol_negotiation": {
+    "publisher": {
+      "alpn": "moqt-18",
+      "backend": "moqt18",
+      "negotiated_draft": 18,
+      "reason": null,
+      "relay": {
+        "address": "10.253.1.1",
+        "commit": null,
+        "implementation": null,
+        "path": "/moq-relay",
+        "port": 4433,
+        "version": null
+      },
+      "requested_draft": 18,
+      "success": true,
+      "transport": "raw_quic"
+    },
+    "subscriber": {
+      "alpn": "moqt-18",
+      "backend": "moqt18",
+      "negotiated_draft": 18,
+      "reason": null,
+      "relay": {
+        "address": "10.253.2.1",
+        "commit": null,
+        "implementation": null,
+        "path": "/moq-relay",
+        "port": 4433,
+        "version": null
+      },
+      "requested_draft": 18,
+      "success": true,
+      "transport": "raw_quic"
+    }
+  },
+  "received_object_count": 3840,
+  "receiver_effect_ms": null,
+  "relay_apply_ms": {
+    "max": 0.512825,
+    "mean": 0.310990625,
+    "median": 0.3735645,
+    "min": 0.0662,
+    "n": 16,
+    "p95": 0.512825,
+    "stddev": 0.1443431127579352
+  },
+  "relay_receive_ms": {
+    "max": 0.47726,
+    "mean": 0.2891845625,
+    "median": 0.3490035,
+    "min": 0.06272,
+    "n": 16,
+    "p95": 0.47726,
+    "stddev": 0.13247616678480637
+  },
+  "relay_subgroup_stream_count": 3840,
+  "resource_errors": [],
+  "resource_health": {
+    "publisher": {
+      "cpu_percent": {
+        "max": 20.0,
+        "mean": 6.2924528301886795,
+        "median": 6.6,
+        "min": 2.0,
+        "n": 53,
+        "p95": 10.0,
+        "stddev": 3.4270894276116586
+      },
+      "rss_bytes": {
+        "max": 44277760,
+        "mean": 43944283.7735849,
+        "median": 44072960,
+        "min": 43552768,
+        "n": 53,
+        "p95": 44199936,
+        "stddev": 279866.6793307843
+      }
+    },
+    "relay": {
+      "cpu_percent": {
+        "max": 7.7,
+        "mean": 3.90188679245283,
+        "median": 4.4,
+        "min": 0.2,
+        "n": 53,
+        "p95": 7.6,
+        "stddev": 2.8844737265652607
+      },
+      "rss_bytes": {
+        "max": 36237312,
+        "mean": 30648745.056603774,
+        "median": 31444992,
+        "min": 24858624,
+        "n": 53,
+        "p95": 36237312,
+        "stddev": 4619505.013562993
+      }
+    },
+    "subscriber": {
+      "cpu_percent": {
+        "max": 18.0,
+        "mean": 7.741509433962264,
+        "median": 8.2,
+        "min": 0.0,
+        "n": 53,
+        "p95": 13.7,
+        "stddev": 4.415420267577296
+      },
+      "rss_bytes": {
+        "max": 45789184,
+        "mean": 43963604.52830189,
+        "median": 44228608,
+        "min": 22044672,
+        "n": 53,
+        "p95": 45727744,
+        "stddev": 3185982.3991360883
+      }
+    }
+  },
+  "run_id": "run_20260920T094005Z_b482af94",
+  "scheduler_effect_censored_updates": 4,
+  "scheduler_effect_ms": {
+    "max": 9901.098711,
+    "mean": 3333.2081611666667,
+    "median": 64.40362,
+    "min": 20.532515,
+    "n": 12,
+    "p95": 9901.098711,
+    "stddev": 4842.594347540595
+  },
+  "sent_updates": 16,
+  "status": "VALID",
+  "transitions": [
+    {
+      "changed_tracks": 4,
+      "first_ack_ns": 493282834958300,
+      "first_complete_new_group_ns": 493284389348493,
+      "first_receiver_new_object_ns": 493282702070166,
+      "first_relay_update_received_ns": 493282698366089,
+      "first_scheduler_effect_ns": 493282756914870,
+      "first_send_ns": 493282697978868,
+      "last_ack_ns": 493282835188691,
+      "last_relay_update_received_ns": 493282701070380,
+      "last_scheduler_effect_ns": 493282793474484,
+      "last_send_ns": 493282700725263,
+      "mixed_epoch_window_ms": null,
+      "old_state_bytes_after_all_acks": 54490,
+      "old_state_bytes_after_last_scheduler_effect": null,
+      "old_state_bytes_after_switch": 54490,
+      "old_state_objects_after_all_acks": null,
+      "old_state_objects_after_last_scheduler_effect": null,
+      "old_state_objects_after_switch": null,
+      "old_viewport_bytes_after_all_acks": 0,
+      "old_viewport_bytes_after_scheduler_effect": null,
+      "old_viewport_bytes_after_switch": 14098,
+      "relay_apply_spread_ms": 2.70242,
+      "scheduler_effect_spread_ms": null,
+      "sent_tracks": 4,
+      "stale_bytes": 0,
+      "switch_ns": 493282696976588,
+      "transition": 0,
+      "transition_latency_ms": 1692.371905,
+      "update_send_spread_ms": 2.746395
+    },
+    {
+      "changed_tracks": 4,
+      "first_ack_ns": 493284771365056,
+      "first_complete_new_group_ns": 493286390393779,
+      "first_receiver_new_object_ns": 493284703997776,
+      "first_relay_update_received_ns": 493284697643214,
+      "first_scheduler_effect_ns": 493284744732793,
+      "first_send_ns": 493284697506817,
+      "last_ack_ns": 493284771934754,
+      "last_relay_update_received_ns": 493284698023660,
+      "last_scheduler_effect_ns": 493284760977775,
+      "last_send_ns": 493284697932755,
+      "mixed_epoch_window_ms": null,
+      "old_state_bytes_after_all_acks": 0,
+      "old_state_bytes_after_last_scheduler_effect": null,
+      "old_state_bytes_after_switch": 0,
+      "old_state_objects_after_all_acks": null,
+      "old_state_objects_after_last_scheduler_effect": null,
+      "old_state_objects_after_switch": null,
+      "old_viewport_bytes_after_all_acks": 0,
+      "old_viewport_bytes_after_scheduler_effect": null,
+      "old_viewport_bytes_after_switch": 13534,
+      "relay_apply_spread_ms": 0.379026,
+      "scheduler_effect_spread_ms": null,
+      "sent_tracks": 4,
+      "stale_bytes": 0,
+      "switch_ns": 493284697323047,
+      "transition": 1,
+      "transition_latency_ms": 1693.070732,
+      "update_send_spread_ms": 0.425938
+    },
+    {
+      "changed_tracks": 8,
+      "first_ack_ns": 493286776325246,
+      "first_complete_new_group_ns": 493288376320753,
+      "first_receiver_new_object_ns": 493286705124565,
+      "first_relay_update_received_ns": 493286699192943,
+      "first_scheduler_effect_ns": 493286725276186,
+      "first_send_ns": 493286698811513,
+      "last_ack_ns": 493286776770856,
+      "last_relay_update_received_ns": 493286704895133,
+      "last_scheduler_effect_ns": 493296603380375,
+      "last_send_ns": 493286704743671,
+      "mixed_epoch_window_ms": 9878.104189,
+      "old_state_bytes_after_all_acks": 727854,
+      "old_state_bytes_after_last_scheduler_effect": 0,
+      "old_state_bytes_after_switch": 738256,
+      "old_state_objects_after_all_acks": null,
+      "old_state_objects_after_last_scheduler_effect": null,
+      "old_state_objects_after_switch": null,
+      "old_viewport_bytes_after_all_acks": 4927823,
+      "old_viewport_bytes_after_scheduler_effect": 3969928,
+      "old_viewport_bytes_after_switch": 4964288,
+      "relay_apply_spread_ms": 5.672145,
+      "scheduler_effect_spread_ms": 9878.104189,
+      "sent_tracks": 8,
+      "stale_bytes": 4922936,
+      "switch_ns": 493286697780310,
+      "transition": 2,
+      "transition_latency_ms": 1678.540443,
+      "update_send_spread_ms": 5.932158
+    }
+  ],
+  "update_overlap_rejected": 0,
+  "useful_required_bytes": 10606391,
+  "valid": true,
+  "wire_throughput_mbps": 4.144763755524686
+}

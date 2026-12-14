@@ -1,0 +1,199 @@
+diff --git a/quic/GapVerifyTrace.h b/quic/GapVerifyTrace.h
+new file mode 100644
+index 000000000..031c24550
+--- /dev/null
++++ b/quic/GapVerifyTrace.h
+@@ -0,0 +1,165 @@
++/* GAP_VERIFY observation only. Enabled by MOQ_GAP_TRACE_DIR. */
++#pragma once
++
++#include <charconv>
++#include <cerrno>
++#include <cstdint>
++#include <cstdlib>
++#include <cstring>
++#include <cstdio>
++#include <fcntl.h>
++#include <limits>
++#include <string_view>
++#include <system_error>
++#include <sys/syscall.h>
++#include <sys/types.h>
++#include <time.h>
++#include <unistd.h>
++
++namespace moxygen::gap_verify {
++
++constexpr uint64_t absent = std::numeric_limits<uint64_t>::max();
++
++struct Event {
++  std::string_view type;
++  std::string_view track;
++  std::string_view trackNamespace;
++  std::string_view observationPoint;
++  const void* transport{nullptr};
++  const void* connection{nullptr};
++  uint64_t requestID{absent};
++  uint64_t subscriptionRequestID{absent};
++  uint64_t streamID{absent};
++  uint64_t groupID{absent};
++  uint64_t subgroupID{absent};
++  uint64_t objectID{absent};
++  uint64_t oldPriority{absent};
++  uint64_t newPriority{absent};
++  uint64_t schedulerPriority{absent};
++  uint64_t schedulerOrder{absent};
++  uint64_t payloadBytes{absent};
++};
++
++inline uint64_t monotonicNs() noexcept {
++  struct timespec ts {};
++  if (::clock_gettime(CLOCK_MONOTONIC, &ts) != 0) {
++    return absent;
++  }
++  return static_cast<uint64_t>(ts.tv_sec) * 1000000000ULL + ts.tv_nsec;
++}
++
++inline uint64_t realtimeNs() noexcept {
++  struct timespec ts {};
++  if (::clock_gettime(CLOCK_REALTIME, &ts) != 0) {
++    return absent;
++  }
++  return static_cast<uint64_t>(ts.tv_sec) * 1000000000ULL + ts.tv_nsec;
++}
++
++class Sink {
++ public:
++  Sink() noexcept {
++    const char* dir = ::getenv("MOQ_GAP_TRACE_DIR");
++    if (!dir || !*dir) {
++      return;
++    }
++    char path[512];
++    auto n = ::snprintf(path, sizeof(path), "%s/relay_%ld_%ld.csv", dir,
++                        static_cast<long>(::getpid()),
++                        static_cast<long>(::syscall(SYS_gettid)));
++    if (n <= 0 || static_cast<size_t>(n) >= sizeof(path)) {
++      return;
++    }
++    fd_ = ::open(path, O_WRONLY | O_APPEND | O_CREAT | O_EXCL | O_CLOEXEC, 0644);
++    const bool fresh = fd_ >= 0;
++    if (!fresh && errno == EEXIST) {
++      fd_ = ::open(path, O_WRONLY | O_APPEND | O_CLOEXEC);
++    }
++    if (fd_ < 0) {
++      return;
++    }
++    if (!fresh) {
++      return;
++    }
++    constexpr char header[] =
++        "event_type,monotonic_timestamp_ns,realtime_timestamp_ns,track_id,track_namespace,request_id,"
++        "subscription_request_id,transport_id,connection_id,stream_id,group_id,subgroup_id,"
++        "object_id,old_priority,new_priority,scheduler_priority,scheduler_order,"
++        "payload_bytes,observation_point\n";
++    (void)::write(fd_, header, sizeof(header) - 1);
++    char sample[512];
++    auto count = ::snprintf(sample, sizeof(sample), "CLOCK_SAMPLE,%llu,%llu,",
++        static_cast<unsigned long long>(monotonicNs()),
++        static_cast<unsigned long long>(realtimeNs()));
++    if (count > 0 && static_cast<size_t>(count) + 15 * 5 + 24 < sizeof(sample)) {
++      char* out = sample + count;
++      for (int i = 0; i < 15; ++i) {
++        ::memcpy(out, "null,", 5);
++        out += 5;
++      }
++      constexpr char point[] = "GapVerifyTrace::Sink\n";
++      ::memcpy(out, point, sizeof(point) - 1);
++      out += sizeof(point) - 1;
++      (void)::write(fd_, sample, static_cast<size_t>(out - sample));
++    }
++  }
++  ~Sink() {
++    if (fd_ >= 0) {
++      ::close(fd_);
++    }
++  }
++  Sink(const Sink&) = delete;
++  Sink& operator=(const Sink&) = delete;
++  int fd() const noexcept { return fd_; }
++
++ private:
++  int fd_{-1};
++};
++
++inline void emit(const Event& event) noexcept {
++  static thread_local Sink sink;
++  if (sink.fd() < 0) {
++    return;
++  }
++  char line[1024];
++  char* out = line;
++  char* end = line + sizeof(line) - 2;
++  auto appendText = [&](std::string_view value) {
++    for (char c : value) {
++      if (out == end) break;
++      *out++ = (c == ',' || c == '\n' || c == '\r') ? '_' : c;
++    }
++  };
++  auto comma = [&]() { if (out < end) *out++ = ','; };
++  auto appendNum = [&](uint64_t value) {
++    if (value == absent) {
++      appendText("null");
++      return;
++    }
++    auto result = std::to_chars(out, end, value);
++    if (result.ec == std::errc{}) out = result.ptr;
++  };
++  appendText(event.type); comma();
++  appendNum(monotonicNs()); comma();
++  appendText("null"); comma();
++  appendText(event.track.empty() ? "null" : event.track); comma();
++  appendText(event.trackNamespace.empty() ? "null" : event.trackNamespace); comma();
++  appendNum(event.requestID); comma();
++  appendNum(event.subscriptionRequestID); comma();
++  appendNum(event.transport ? reinterpret_cast<uintptr_t>(event.transport) : absent); comma();
++  appendNum(event.connection ? reinterpret_cast<uintptr_t>(event.connection) : absent); comma();
++  appendNum(event.streamID); comma();
++  appendNum(event.groupID); comma();
++  appendNum(event.subgroupID); comma();
++  appendNum(event.objectID); comma();
++  appendNum(event.oldPriority); comma();
++  appendNum(event.newPriority); comma();
++  appendNum(event.schedulerPriority); comma();
++  appendNum(event.schedulerOrder); comma();
++  appendNum(event.payloadBytes); comma();
++  appendText(event.observationPoint.empty() ? "null" : event.observationPoint);
++  *out++ = '\n';
++  (void)::write(sink.fd(), line, static_cast<size_t>(out - line));
++}
++
++} // namespace moxygen::gap_verify
+diff --git a/quic/api/QuicPacketScheduler.cpp b/quic/api/QuicPacketScheduler.cpp
+index a7f460e87..049cb66a9 100644
+--- a/quic/api/QuicPacketScheduler.cpp
++++ b/quic/api/QuicPacketScheduler.cpp
+@@ -7,6 +7,7 @@
+ 
+ #include <quic/QuicConstants.h>
+ #include <quic/api/QuicPacketScheduler.h>
++#include <quic/GapVerifyTrace.h>
+ #include <quic/common/BufAccessor.h>
+ #include <quic/common/MvfstLogging.h>
+ #include <quic/flowcontrol/QuicFlowController.h>
+@@ -878,6 +879,15 @@ quic::Expected<void, QuicError> StreamFrameScheduler::writeStreamsHelper(
+       }
+       auto remainingSpaceAfter = builder.remainingSpaceInPkt();
+       lastWriteBytes -= remainingSpaceAfter;
++      if (lastWriteBytes > 0) {
++        moxygen::gap_verify::Event gapEvent;
++        gapEvent.type = "SCHEDULER_SELECT";
++        gapEvent.observationPoint = "mvfst::StreamFrameScheduler::writeStreamsHelper";
++        gapEvent.connection = &conn_;
++        gapEvent.streamID = streamId;
++        gapEvent.payloadBytes = lastWriteBytes;
++        moxygen::gap_verify::emit(gapEvent);
++      }
+       // If we wrote a stream frame and there's still space in the packet,
+       // that implies we ran out of data or flow control on the stream and
+       // we should erase the stream from writableStreams, the caller can

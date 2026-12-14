@@ -1,0 +1,15 @@
+{
+  "expected_changed_tracks": 16,
+  "sent_updates": 16,
+  "clock_comparable": true,
+  "event_counts": {
+    "UPDATE_RECEIVED": 16,
+    "UPDATE_STATE_APPLIED": 16,
+    "REQUEST_OK_SENT": 16,
+    "SCHEDULER_SELECT": 8479,
+    "FIRST_SCHEDULER_DECISION_NEW_STATE": 16,
+    "OBJECT_SUBMITTED_TO_TRANSPORT": 2816
+  },
+  "errors": [],
+  "status": "PASS"
+}

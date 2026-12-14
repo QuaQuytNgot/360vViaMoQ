@@ -3,13 +3,15 @@ import shutil
 import csv
 from pathlib import Path
 
-from moq_360_protocol_lab.gap_verify import analyze, conditions, guard_set, prepare
+from moq_360_protocol_lab.gap_verify import analyze, conditions, guard_set, prepare, clock_sample
 from moq_360_protocol_lab.events import EventRecorder
 from moq_360_protocol_lab.manifest import read_manifest
 from moq_360_protocol_lab.models import Observation
 
 
 def test_condition_and_guard_model():
+    assert len(conditions()) == 54
+    assert len({(row["family"], row["name"], row["rep"]) for row in conditions()}) == 54
     names = {(row["family"], row["name"]) for row in conditions()}
     assert {("G2", "frequency_2hz"), ("G2", "frequency_5hz"),
             ("G2", "frequency_10hz"), ("BASELINES", "short_guard_500")} <= names
@@ -61,12 +63,17 @@ def test_relay_timestamps_drive_mixed_window_without_receiver_inference(tmp_path
             "new_priority": 0 if track in config["viewport_sets"][1] else 255}))
         events.append(Observation("request_ok", sent + 10_000_000, "local-monotonic", config["run_id"],
             "native_REQUEST_UPDATE", track_id=track, details={"transition": 0, "request_id": int(request_id)}))
-        for kind, delta in (("UPDATE_RECEIVED", 3), ("UPDATE_APPLIED_TO_REQUEST_STATE", 5),
+        for kind, delta in (("UPDATE_RECEIVED", 3), ("UPDATE_STATE_APPLIED", 5),
                             ("FIRST_SCHEDULER_DECISION_NEW_STATE", 20 + i)):
             relay_rows.append(dict(event_type=kind, monotonic_timestamp_ns=sent + delta * 1_000_000,
                                    track_id=track, request_id=request_id))
+    sample = clock_sample()
+    for name in ("clock_runner_before", "clock_runner_after", "clock_publisher", "clock_subscriber"):
+        (run / f"{name}.json").write_text(json.dumps(sample))
+    relay_rows.append(dict(event_type="CLOCK_SAMPLE", monotonic_timestamp_ns=sample["monotonic_timestamp_ns"],
+                           realtime_timestamp_ns=sample["realtime_timestamp_ns"]))
     with (run / "relay_scheduler_events.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["event_type", "monotonic_timestamp_ns", "track_id", "request_id"])
+        writer = csv.DictWriter(handle, fieldnames=["event_type", "monotonic_timestamp_ns", "realtime_timestamp_ns", "track_id", "request_id"])
         writer.writeheader(); writer.writerows(relay_rows)
     result = analyze(run)
     assert result["status"] == "INVALID"  # no native traffic or run monitor

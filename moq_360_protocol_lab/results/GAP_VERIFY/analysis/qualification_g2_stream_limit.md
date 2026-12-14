@@ -1,0 +1,5 @@
+# G2 qualification attempt on 2026-09-20
+
+Run `run_20260920T084308Z_e897fb31` is preserved as `INVALID`. G1's corrected qualification was `VALID`, then the first G2 qualification stopped the batch. G2 sent and ACKed all 16 priority updates and had 96 resource monitor samples, but the relay log repeatedly reported `Failed to create uni stream` and `CrossExecFilter beginSubgroup failed`. Three changed Tracks lack a confirmed scheduler effect. The run is excluded from protocol findings.
+
+The GAP_VERIFY subscriber used aiopquic's default `max_streams_uni=512` while this workload creates a new subgroup stream per Object across 48 Tracks. The pinned relay's default is 8192. GAP_VERIFY now explicitly advertises 8192 on its subscriber QUIC connection, preserving draft-18 ALPN and the prior flow-control values. This is a harness transport-capacity correction; the invalid attempt remains in the aggregate attempt ledger. A new G2 qualification run is permitted only with `--retry-diagnosed-stream-limit`. If stream errors recur, stop and investigate rather than treating the limit hypothesis as proven.

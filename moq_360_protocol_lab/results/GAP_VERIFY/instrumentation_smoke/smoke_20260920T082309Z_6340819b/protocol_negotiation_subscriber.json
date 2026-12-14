@@ -1,0 +1,17 @@
+{
+  "alpn": "moqt-18",
+  "backend": "moqt18",
+  "negotiated_draft": 18,
+  "reason": null,
+  "relay": {
+    "address": "127.0.0.1",
+    "commit": null,
+    "implementation": null,
+    "path": "/moq-relay",
+    "port": 4433,
+    "version": null
+  },
+  "requested_draft": 18,
+  "success": true,
+  "transport": "raw_quic"
+}

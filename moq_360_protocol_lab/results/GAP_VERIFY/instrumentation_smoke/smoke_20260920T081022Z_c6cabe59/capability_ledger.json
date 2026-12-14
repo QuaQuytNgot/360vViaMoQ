@@ -1,0 +1,8 @@
+{
+  "controlled_network_verified": false,
+  "expected_alpn": "moqt-18",
+  "note": "Planned capabilities only; negotiate and measure per run.",
+  "relay_commit": "502b6b8f9ddbf4e61f5efe41e92a3d1df40df3a6",
+  "relay_scheduler_instrumentation": false,
+  "requested_draft": 18
+}

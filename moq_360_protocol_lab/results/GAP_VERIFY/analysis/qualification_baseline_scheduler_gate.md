@@ -1,0 +1,5 @@
+# Baseline qualification attempt on 2026-09-20
+
+Run `run_20260920T085639Z_482d7e5e` remains `INVALID`. It followed valid G1 and G2 qualification runs. Its 16 REQUEST_UPDATEs were all ACKed; relay receive/apply/OK events, endpoint integrity, network artifacts, and resource monitoring were present. Four demotions (`tile_15`, `tile_23`, `tile_16`, `tile_8`) had no confirmed scheduler selection under their new priority before the next update. Their scheduler-effect values remain null; a later selection after another update cannot be assigned to the earlier transition.
+
+The baseline qualification gate is application byte accounting, while the strict per-Track scheduler-effect gate is specified for G2. The analyzer had applied the G2 gate to BASELINES too. It now requires relay receive/apply/OK for every baseline update and keeps absent scheduler effects null. G2 still requires a confirmed scheduler decision for every changed Track. The old invalid attempt is preserved; retrying the corrected baseline gate requires `--retry-diagnosed-baseline` and creates a new run ID.

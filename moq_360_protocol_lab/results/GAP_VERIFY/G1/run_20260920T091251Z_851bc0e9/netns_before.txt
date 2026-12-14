@@ -1,0 +1,3 @@
+moq-p2-sub (id: 1)
+moq-p2-relay (id: 3)
+moq-p2-pub (id: 0)

@@ -1,0 +1,2 @@
+10.253.1.1 dev p2pub0 src 10.253.1.2 uid 0 
+    cache 

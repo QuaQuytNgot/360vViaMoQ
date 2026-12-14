@@ -1,0 +1,367 @@
+diff --git a/moxygen/GapVerifyTrace.h b/moxygen/GapVerifyTrace.h
+new file mode 100644
+index 00000000..031c2455
+--- /dev/null
++++ b/moxygen/GapVerifyTrace.h
+@@ -0,0 +1,165 @@
++/* GAP_VERIFY observation only. Enabled by MOQ_GAP_TRACE_DIR. */
++#pragma once
++
++#include <charconv>
++#include <cerrno>
++#include <cstdint>
++#include <cstdlib>
++#include <cstring>
++#include <cstdio>
++#include <fcntl.h>
++#include <limits>
++#include <string_view>
++#include <system_error>
++#include <sys/syscall.h>
++#include <sys/types.h>
++#include <time.h>
++#include <unistd.h>
++
++namespace moxygen::gap_verify {
++
++constexpr uint64_t absent = std::numeric_limits<uint64_t>::max();
++
++struct Event {
++  std::string_view type;
++  std::string_view track;
++  std::string_view trackNamespace;
++  std::string_view observationPoint;
++  const void* transport{nullptr};
++  const void* connection{nullptr};
++  uint64_t requestID{absent};
++  uint64_t subscriptionRequestID{absent};
++  uint64_t streamID{absent};
++  uint64_t groupID{absent};
++  uint64_t subgroupID{absent};
++  uint64_t objectID{absent};
++  uint64_t oldPriority{absent};
++  uint64_t newPriority{absent};
++  uint64_t schedulerPriority{absent};
++  uint64_t schedulerOrder{absent};
++  uint64_t payloadBytes{absent};
++};
++
++inline uint64_t monotonicNs() noexcept {
++  struct timespec ts {};
++  if (::clock_gettime(CLOCK_MONOTONIC, &ts) != 0) {
++    return absent;
++  }
++  return static_cast<uint64_t>(ts.tv_sec) * 1000000000ULL + ts.tv_nsec;
++}
++
++inline uint64_t realtimeNs() noexcept {
++  struct timespec ts {};
++  if (::clock_gettime(CLOCK_REALTIME, &ts) != 0) {
++    return absent;
++  }
++  return static_cast<uint64_t>(ts.tv_sec) * 1000000000ULL + ts.tv_nsec;
++}
++
++class Sink {
++ public:
++  Sink() noexcept {
++    const char* dir = ::getenv("MOQ_GAP_TRACE_DIR");
++    if (!dir || !*dir) {
++      return;
++    }
++    char path[512];
++    auto n = ::snprintf(path, sizeof(path), "%s/relay_%ld_%ld.csv", dir,
++                        static_cast<long>(::getpid()),
++                        static_cast<long>(::syscall(SYS_gettid)));
++    if (n <= 0 || static_cast<size_t>(n) >= sizeof(path)) {
++      return;
++    }
++    fd_ = ::open(path, O_WRONLY | O_APPEND | O_CREAT | O_EXCL | O_CLOEXEC, 0644);
++    const bool fresh = fd_ >= 0;
++    if (!fresh && errno == EEXIST) {
++      fd_ = ::open(path, O_WRONLY | O_APPEND | O_CLOEXEC);
++    }
++    if (fd_ < 0) {
++      return;
++    }
++    if (!fresh) {
++      return;
++    }
++    constexpr char header[] =
++        "event_type,monotonic_timestamp_ns,realtime_timestamp_ns,track_id,track_namespace,request_id,"
++        "subscription_request_id,transport_id,connection_id,stream_id,group_id,subgroup_id,"
++        "object_id,old_priority,new_priority,scheduler_priority,scheduler_order,"
++        "payload_bytes,observation_point\n";
++    (void)::write(fd_, header, sizeof(header) - 1);
++    char sample[512];
++    auto count = ::snprintf(sample, sizeof(sample), "CLOCK_SAMPLE,%llu,%llu,",
++        static_cast<unsigned long long>(monotonicNs()),
++        static_cast<unsigned long long>(realtimeNs()));
++    if (count > 0 && static_cast<size_t>(count) + 15 * 5 + 24 < sizeof(sample)) {
++      char* out = sample + count;
++      for (int i = 0; i < 15; ++i) {
++        ::memcpy(out, "null,", 5);
++        out += 5;
++      }
++      constexpr char point[] = "GapVerifyTrace::Sink\n";
++      ::memcpy(out, point, sizeof(point) - 1);
++      out += sizeof(point) - 1;
++      (void)::write(fd_, sample, static_cast<size_t>(out - sample));
++    }
++  }
++  ~Sink() {
++    if (fd_ >= 0) {
++      ::close(fd_);
++    }
++  }
++  Sink(const Sink&) = delete;
++  Sink& operator=(const Sink&) = delete;
++  int fd() const noexcept { return fd_; }
++
++ private:
++  int fd_{-1};
++};
++
++inline void emit(const Event& event) noexcept {
++  static thread_local Sink sink;
++  if (sink.fd() < 0) {
++    return;
++  }
++  char line[1024];
++  char* out = line;
++  char* end = line + sizeof(line) - 2;
++  auto appendText = [&](std::string_view value) {
++    for (char c : value) {
++      if (out == end) break;
++      *out++ = (c == ',' || c == '\n' || c == '\r') ? '_' : c;
++    }
++  };
++  auto comma = [&]() { if (out < end) *out++ = ','; };
++  auto appendNum = [&](uint64_t value) {
++    if (value == absent) {
++      appendText("null");
++      return;
++    }
++    auto result = std::to_chars(out, end, value);
++    if (result.ec == std::errc{}) out = result.ptr;
++  };
++  appendText(event.type); comma();
++  appendNum(monotonicNs()); comma();
++  appendText("null"); comma();
++  appendText(event.track.empty() ? "null" : event.track); comma();
++  appendText(event.trackNamespace.empty() ? "null" : event.trackNamespace); comma();
++  appendNum(event.requestID); comma();
++  appendNum(event.subscriptionRequestID); comma();
++  appendNum(event.transport ? reinterpret_cast<uintptr_t>(event.transport) : absent); comma();
++  appendNum(event.connection ? reinterpret_cast<uintptr_t>(event.connection) : absent); comma();
++  appendNum(event.streamID); comma();
++  appendNum(event.groupID); comma();
++  appendNum(event.subgroupID); comma();
++  appendNum(event.objectID); comma();
++  appendNum(event.oldPriority); comma();
++  appendNum(event.newPriority); comma();
++  appendNum(event.schedulerPriority); comma();
++  appendNum(event.schedulerOrder); comma();
++  appendNum(event.payloadBytes); comma();
++  appendText(event.observationPoint.empty() ? "null" : event.observationPoint);
++  *out++ = '\n';
++  (void)::write(sink.fd(), line, static_cast<size_t>(out - line));
++}
++
++} // namespace moxygen::gap_verify
+diff --git a/moxygen/MoQSession.cpp b/moxygen/MoQSession.cpp
+index 4a3d2c78..74f99c3c 100644
+--- a/moxygen/MoQSession.cpp
++++ b/moxygen/MoQSession.cpp
+@@ -12,6 +12,7 @@
+ #include <quic/common/CircularDeque.h>
+ #include <quic/priority/HTTPPriorityQueue.h>
+ #include <moxygen/BidiStreamControl.h>
++#include <moxygen/GapVerifyTrace.h>
+ #include <moxygen/MoQTrackProperties.h>
+ #include <moxygen/ReplyContext.h>
+ #include <moxygen/events/MoQDeliveryTimeoutManager.h>
+@@ -718,6 +719,7 @@ StreamPublisherImpl::writeToStream(bool finStream, bool endObject) {
+   }
+ 
+   auto writeHandle = writeHandle_;
++  const auto submittedBytes = writeBuf_.chainLength();
+   if (finStream) {
+     writeHandle_ = nullptr;
+   }
+@@ -747,6 +749,25 @@ StreamPublisherImpl::writeToStream(bool finStream, bool endObject) {
+   }
+   auto writeRes = writeHandle->writeStreamData(
+       writeBuf_.move(), finStream, deliveryCallback);
++  if (writeRes.hasValue() && endObject && publisher_ &&
++      streamType_ != StreamType::FETCH_HEADER) {
++    gap_verify::Event event;
++    event.type = "OBJECT_SUBMITTED_TO_TRANSPORT";
++    event.observationPoint = "StreamPublisherImpl::writeToStream";
++    event.track = publisher_->fullTrackName().trackName;
++    auto trackNamespace = publisher_->fullTrackName().trackNamespace.describe();
++    event.trackNamespace = trackNamespace;
++    event.transport = publisher_->getWebTransport();
++    event.requestID = publisher_->requestID().value;
++    event.subscriptionRequestID = publisher_->requestID().value;
++    event.streamID = writeHandle->getID();
++    event.groupID = header_.group;
++    event.subgroupID = header_.subgroup;
++    event.objectID = header_.id;
++    event.newPriority = publisher_->subPriority();
++    event.payloadBytes = submittedBytes;
++    gap_verify::emit(event);
++  }
+   if (writeRes.hasValue()) {
+     if (finStream) {
+       onStreamComplete();
+@@ -1807,8 +1828,34 @@ MoQSession::TrackPublisherImpl::beginSubgroup(
+   XLOG(DBG4) << "New stream created, id: " << stream.value()->getID()
+              << " tp=" << this;
+   session_->onSubscriptionStreamOpened();
+-  stream.value()->setPriority(
++  auto gapPriorityResult = stream.value()->setPriority(
+       elementPriority(groupID, subgroupID, pubPriority));
++  {
++    const auto used = getStreamPriority(
++        groupID, subgroupID, subPriority(), pubPriority, getGroupOrder());
++    gap_verify::Event event;
++    event.type = "STREAM_BIND";
++    event.observationPoint = "TrackPublisherImpl::beginSubgroup";
++    event.track = fullTrackName().trackName;
++    auto trackNamespace = fullTrackName().trackNamespace.describe();
++    event.trackNamespace = trackNamespace;
++    event.transport = wt;
++    event.requestID = requestID().value;
++    event.subscriptionRequestID = requestID().value;
++    event.streamID = stream.value()->getID();
++    event.groupID = groupID;
++    event.subgroupID = subgroupID;
++    event.newPriority = subPriority();
++    event.schedulerPriority = used.urgency;
++    event.schedulerOrder = used.order;
++    if (gapPriorityResult.hasValue()) {
++      auto priorityEvent = event;
++      priorityEvent.type = "STREAM_PRIORITY_SET";
++      priorityEvent.observationPoint = "TrackPublisherImpl::beginSubgroup::setPriority";
++      gap_verify::emit(priorityEvent);
++    }
++    gap_verify::emit(event);
++  }
+ 
+   // Get effective timeout to pass to StreamPublisherImpl
+   auto effectiveTimeout = deliveryTimeoutManager_.getEffectiveTimeout();
+@@ -4482,6 +4529,19 @@ void MoQSession::onRequestUpdate(RequestUpdate requestUpdate) {
+   if (pubIt != pubTracks_.end()) {
+     if (auto trackPub =
+             std::dynamic_pointer_cast<TrackPublisherImpl>(pubIt->second)) {
++      gap_verify::Event event;
++      event.type = "UPDATE_RECEIVED";
++      event.observationPoint = "MoQSession::onRequestUpdate";
++      event.track = trackPub->fullTrackName().trackName;
++      auto trackNamespace = trackPub->fullTrackName().trackNamespace.describe();
++      event.trackNamespace = trackNamespace;
++      event.transport = wt_;
++      event.requestID = requestID.value;
++      event.subscriptionRequestID = existingRequestID.value;
++      event.oldPriority = trackPub->subPriority();
++      event.newPriority = requestUpdate.priority.has_value()
++          ? *requestUpdate.priority : trackPub->subPriority();
++      gap_verify::emit(event);
+       handleSubscribeRequestUpdate(std::move(requestUpdate), trackPub);
+       return;
+     }
+@@ -4508,11 +4568,26 @@ void MoQSession::onRequestUpdate(RequestUpdate requestUpdate) {
+ void MoQSession::handleSubscribeRequestUpdate(
+     RequestUpdate requestUpdate,
+     std::shared_ptr<TrackPublisherImpl> trackPublisher) {
++  const auto oldPriority = trackPublisher->subPriority();
+   // An update that omits priority leaves it unchanged, so only apply an
+   // explicit value; otherwise the current subscriber priority is preserved.
+   if (requestUpdate.priority) {
+     trackPublisher->setSubPriority(*requestUpdate.priority);
+   }
++  {
++    gap_verify::Event event;
++    event.type = "UPDATE_STATE_APPLIED";
++    event.observationPoint = "MoQSession::handleSubscribeRequestUpdate";
++    event.track = trackPublisher->fullTrackName().trackName;
++    auto trackNamespace = trackPublisher->fullTrackName().trackNamespace.describe();
++    event.trackNamespace = trackNamespace;
++    event.transport = wt_;
++    event.requestID = requestUpdate.requestID.value;
++    event.subscriptionRequestID = requestUpdate.existingRequestID.value;
++    event.oldPriority = oldPriority;
++    event.newPriority = trackPublisher->subPriority();
++    gap_verify::emit(event);
++  }
+   trackPublisher->onRequestUpdate(std::move(requestUpdate));
+ }
+ 
+@@ -6361,6 +6436,19 @@ void MoQSession::requestUpdateOk(
+     return;
+   }
+   ctx->flush();
++  if (auto pubIt = pubTracks_.find(existingRequestID); pubIt != pubTracks_.end()) {
++    gap_verify::Event event;
++    event.type = "REQUEST_OK_SENT";
++    event.observationPoint = "MoQSession::requestUpdateOk::flush";
++    event.track = pubIt->second->fullTrackName().trackName;
++    auto trackNamespace = pubIt->second->fullTrackName().trackNamespace.describe();
++    event.trackNamespace = trackNamespace;
++    event.transport = wt_;
++    event.requestID = requestOk.requestID.value;
++    event.subscriptionRequestID = existingRequestID.value;
++    event.newPriority = pubIt->second->subPriority();
++    gap_verify::emit(event);
++  }
+ }
+ 
+ void MoQSession::requestUpdateError(
+diff --git a/moxygen/openmoq/transport/pico/PicoWebTransportBase.cpp b/moxygen/openmoq/transport/pico/PicoWebTransportBase.cpp
+index 4d595983..863ec1d1 100644
+--- a/moxygen/openmoq/transport/pico/PicoWebTransportBase.cpp
++++ b/moxygen/openmoq/transport/pico/PicoWebTransportBase.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "moxygen/openmoq/transport/pico/PicoWebTransportBase.h"
++#include "moxygen/GapVerifyTrace.h"
+ #include <folly/logging/xlog.h>
+ #include <picoquic.h>
+ 
+@@ -204,7 +205,19 @@ PicoWebTransportBase::setPriority(
+   if (!handle) {
+     return folly::makeUnexpected(ErrorCode::INVALID_STREAM_ID);
+   }
+-  return handle->setPriority(priority);
++  auto result = handle->setPriority(priority);
++  if (result.hasValue()) {
++    quic::HTTPPriorityQueue::Priority httpPriority(priority);
++    gap_verify::Event event;
++    event.type = "STREAM_PRIORITY_SET";
++    event.observationPoint = "PicoWebTransportBase::setPriority";
++    event.transport = this;
++    event.streamID = streamId;
++    event.schedulerPriority = httpPriority->urgency;
++    event.schedulerOrder = httpPriority->order;
++    gap_verify::emit(event);
++  }
++  return result;
+ }
+ 
+ folly::Expected<folly::Unit, PicoWebTransportBase::ErrorCode>
+@@ -436,6 +449,13 @@ bool PicoWebTransportBase::onJitProvideData(
+       memcpy(buffer + written, buf.data(), toWrite);
+       written += toWrite;
+     }
++    gap_verify::Event event;
++    event.type = "SCHEDULER_SELECT";
++    event.observationPoint = "PicoWebTransportBase::onJitProvideData";
++    event.transport = this;
++    event.streamID = streamId;
++    event.payloadBytes = dataLen;
++    gap_verify::emit(event);
+   }
+ 
+   // Fire delivery callback (optimistic, since picoquic lacks ACK callbacks)

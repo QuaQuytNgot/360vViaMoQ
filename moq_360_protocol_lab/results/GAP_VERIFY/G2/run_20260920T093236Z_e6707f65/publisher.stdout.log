@@ -1,0 +1,440 @@
+2026-09-20 16:32:41.419 INFO : MOQT event: control message parsed: Setup(options={2: 100, 7: b'Meta MoQ C++ Draft-14', 265045: b''}))
+2026-09-20 16:32:41.420 INFO : MOQT: version set from ALPN: moqt-18 -> draft-18
+2026-09-20 16:32:41.420 INFO : MOQT event: handle d18 Setup: Setup(options={2: 100, 7: b'Meta MoQ C++ Draft-14', 265045: b''})
+2026-09-20 16:32:41.420 INFO : MOQT: Using raw QUIC transport
+2026-09-20 16:32:41.420 INFO : MOQT: d18 control write-uni: 2
+2026-09-20 16:32:41.420 INFO : MOQT session: setup complete: True
+2026-09-20 16:32:41.420 INFO : MOQT send: Publish(request_id=0, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_0", track_alias=0, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.420 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.420 INFO : Serialized 1 parameters: b'\x00\x02\ngap-verif'
+2026-09-20 16:32:41.421 INFO : MOQT send: Publish(request_id=2, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_1", track_alias=1, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.421 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.421 INFO : Serialized 1 parameters: b'\x02\x02\ngap-verif'
+2026-09-20 16:32:41.421 INFO : MOQT send: Publish(request_id=4, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_2", track_alias=2, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.421 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.421 INFO : Serialized 1 parameters: b'\x04\x02\ngap-verif'
+2026-09-20 16:32:41.421 INFO : MOQT send: Publish(request_id=6, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_3", track_alias=3, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.421 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.421 INFO : Serialized 1 parameters: b'\x06\x02\ngap-verif'
+2026-09-20 16:32:41.422 INFO : MOQT send: Publish(request_id=8, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_4", track_alias=4, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.422 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.422 INFO : Serialized 1 parameters: b'\x08\x02\ngap-verif'
+2026-09-20 16:32:41.422 INFO : MOQT send: Publish(request_id=10, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_5", track_alias=5, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.422 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.422 INFO : Serialized 1 parameters: b'\n\x02\ngap-verif'
+2026-09-20 16:32:41.422 INFO : MOQT send: Publish(request_id=12, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_6", track_alias=6, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.422 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.422 INFO : Serialized 1 parameters: b'\x0c\x02\ngap-verif'
+2026-09-20 16:32:41.422 INFO : MOQT send: Publish(request_id=14, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_7", track_alias=7, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.422 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.422 INFO : Serialized 1 parameters: b'\x0e\x02\ngap-verif'
+2026-09-20 16:32:41.422 INFO : MOQT send: Publish(request_id=16, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_8", track_alias=8, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.422 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.422 INFO : Serialized 1 parameters: b'\x10\x02\ngap-verif'
+2026-09-20 16:32:41.423 INFO : MOQT send: Publish(request_id=18, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_9", track_alias=9, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.423 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.423 INFO : Serialized 1 parameters: b'\x12\x02\ngap-verif'
+2026-09-20 16:32:41.423 INFO : MOQT send: Publish(request_id=20, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_10", track_alias=10, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.423 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.423 INFO : Serialized 1 parameters: b'\x14\x02\ngap-verif'
+2026-09-20 16:32:41.423 INFO : MOQT send: Publish(request_id=22, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_11", track_alias=11, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.423 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.423 INFO : Serialized 1 parameters: b'\x16\x02\ngap-verif'
+2026-09-20 16:32:41.423 INFO : MOQT send: Publish(request_id=24, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_12", track_alias=12, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.423 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.423 INFO : Serialized 1 parameters: b'\x18\x02\ngap-verif'
+2026-09-20 16:32:41.423 INFO : MOQT send: Publish(request_id=26, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_13", track_alias=13, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.423 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.423 INFO : Serialized 1 parameters: b'\x1a\x02\ngap-verif'
+2026-09-20 16:32:41.423 INFO : MOQT send: Publish(request_id=28, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_14", track_alias=14, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.423 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.423 INFO : Serialized 1 parameters: b'\x1c\x02\ngap-verif'
+2026-09-20 16:32:41.423 INFO : MOQT send: Publish(request_id=30, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_15", track_alias=15, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.424 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.424 INFO : Serialized 1 parameters: b'\x1e\x02\ngap-verif'
+2026-09-20 16:32:41.424 INFO : MOQT send: Publish(request_id=32, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_16", track_alias=16, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.424 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.424 INFO : Serialized 1 parameters: b' \x02\ngap-verif'
+2026-09-20 16:32:41.424 INFO : MOQT send: Publish(request_id=34, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_17", track_alias=17, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.424 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.424 INFO : Serialized 1 parameters: b'"\x02\ngap-verif'
+2026-09-20 16:32:41.424 INFO : MOQT send: Publish(request_id=36, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_18", track_alias=18, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.424 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.424 INFO : Serialized 1 parameters: b'$\x02\ngap-verif'
+2026-09-20 16:32:41.424 INFO : MOQT send: Publish(request_id=38, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_19", track_alias=19, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.424 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.424 INFO : Serialized 1 parameters: b'&\x02\ngap-verif'
+2026-09-20 16:32:41.424 INFO : MOQT send: Publish(request_id=40, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_20", track_alias=20, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.424 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.424 INFO : Serialized 1 parameters: b'(\x02\ngap-verif'
+2026-09-20 16:32:41.424 INFO : MOQT send: Publish(request_id=42, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_21", track_alias=21, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.424 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.424 INFO : Serialized 1 parameters: b'*\x02\ngap-verif'
+2026-09-20 16:32:41.425 INFO : MOQT send: Publish(request_id=44, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_22", track_alias=22, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.425 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.425 INFO : Serialized 1 parameters: b',\x02\ngap-verif'
+2026-09-20 16:32:41.425 INFO : MOQT send: Publish(request_id=46, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_23", track_alias=23, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.425 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.425 INFO : Serialized 1 parameters: b'.\x02\ngap-verif'
+2026-09-20 16:32:41.425 INFO : MOQT send: Publish(request_id=48, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_24", track_alias=24, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.425 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.425 INFO : Serialized 1 parameters: b'0\x02\ngap-verif'
+2026-09-20 16:32:41.425 INFO : MOQT send: Publish(request_id=50, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_25", track_alias=25, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.425 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.425 INFO : Serialized 1 parameters: b'2\x02\ngap-verif'
+2026-09-20 16:32:41.425 INFO : MOQT send: Publish(request_id=52, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_26", track_alias=26, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.425 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.425 INFO : Serialized 1 parameters: b'4\x02\ngap-verif'
+2026-09-20 16:32:41.425 INFO : MOQT send: Publish(request_id=54, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_27", track_alias=27, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.425 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.425 INFO : Serialized 1 parameters: b'6\x02\ngap-verif'
+2026-09-20 16:32:41.425 INFO : MOQT send: Publish(request_id=56, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_28", track_alias=28, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.426 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.426 INFO : Serialized 1 parameters: b'8\x02\ngap-verif'
+2026-09-20 16:32:41.426 INFO : MOQT send: Publish(request_id=58, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_29", track_alias=29, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.426 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.426 INFO : Serialized 1 parameters: b':\x02\ngap-verif'
+2026-09-20 16:32:41.426 INFO : MOQT send: Publish(request_id=60, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_30", track_alias=30, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.426 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.426 INFO : Serialized 1 parameters: b'<\x02\ngap-verif'
+2026-09-20 16:32:41.426 INFO : MOQT send: Publish(request_id=62, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_31", track_alias=31, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.426 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.426 INFO : Serialized 1 parameters: b'>\x02\ngap-verif'
+2026-09-20 16:32:41.426 INFO : MOQT send: Publish(request_id=64, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_32", track_alias=32, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.426 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.426 INFO : Serialized 1 parameters: b'@\x02\ngap-verif'
+2026-09-20 16:32:41.426 INFO : MOQT send: Publish(request_id=66, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_33", track_alias=33, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.426 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.426 INFO : Serialized 1 parameters: b'B\x02\ngap-verif'
+2026-09-20 16:32:41.426 INFO : MOQT send: Publish(request_id=68, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_34", track_alias=34, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.426 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.426 INFO : Serialized 1 parameters: b'D\x02\ngap-verif'
+2026-09-20 16:32:41.427 INFO : MOQT send: Publish(request_id=70, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_35", track_alias=35, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.427 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.427 INFO : Serialized 1 parameters: b'F\x02\ngap-verif'
+2026-09-20 16:32:41.427 INFO : MOQT send: Publish(request_id=72, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_36", track_alias=36, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.427 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.427 INFO : Serialized 1 parameters: b'H\x02\ngap-verif'
+2026-09-20 16:32:41.427 INFO : MOQT send: Publish(request_id=74, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_37", track_alias=37, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.427 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.427 INFO : Serialized 1 parameters: b'J\x02\ngap-verif'
+2026-09-20 16:32:41.427 INFO : MOQT send: Publish(request_id=76, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_38", track_alias=38, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.427 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.427 INFO : Serialized 1 parameters: b'L\x02\ngap-verif'
+2026-09-20 16:32:41.427 INFO : MOQT send: Publish(request_id=78, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_39", track_alias=39, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.427 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.427 INFO : Serialized 1 parameters: b'N\x02\ngap-verif'
+2026-09-20 16:32:41.427 INFO : MOQT send: Publish(request_id=80, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_40", track_alias=40, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.427 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.427 INFO : Serialized 1 parameters: b'P\x02\ngap-verif'
+2026-09-20 16:32:41.427 INFO : MOQT send: Publish(request_id=82, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_41", track_alias=41, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.427 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.427 INFO : Serialized 1 parameters: b'R\x02\ngap-verif'
+2026-09-20 16:32:41.428 INFO : MOQT send: Publish(request_id=84, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_42", track_alias=42, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.428 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.428 INFO : Serialized 1 parameters: b'T\x02\ngap-verif'
+2026-09-20 16:32:41.428 INFO : MOQT send: Publish(request_id=86, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_43", track_alias=43, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.428 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.428 INFO : Serialized 1 parameters: b'V\x02\ngap-verif'
+2026-09-20 16:32:41.428 INFO : MOQT send: Publish(request_id=88, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_44", track_alias=44, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.428 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.428 INFO : Serialized 1 parameters: b'X\x02\ngap-verif'
+2026-09-20 16:32:41.428 INFO : MOQT send: Publish(request_id=90, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_45", track_alias=45, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.428 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.428 INFO : Serialized 1 parameters: b'Z\x02\ngap-verif'
+2026-09-20 16:32:41.428 INFO : MOQT send: Publish(request_id=92, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_46", track_alias=46, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.428 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.428 INFO : Serialized 1 parameters: b'\\\x02\ngap-verif'
+2026-09-20 16:32:41.428 INFO : MOQT send: Publish(request_id=94, track_namespace=["gap-verify", "run_20260920T093236Z_e6707f65"], track_name="tile_47", track_alias=47, group_order=1, content_exists=0, largest_group_id=None, largest_object_id=None, forward=1, parameters={}, track_extensions=None)
+2026-09-20 16:32:41.428 INFO : Serializing param 16 value 1
+2026-09-20 16:32:41.428 INFO : Serialized 1 parameters: b'^\x02\ngap-verif'
+2026-09-20 16:32:41.429 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.429 INFO : MOQT event: control message parsed: RequestOk(request_id=0, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.429 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.429 INFO : MOQT event: control message parsed: RequestOk(request_id=2, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=4, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=6, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=8, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=10, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=12, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=14, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=16, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=18, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.430 INFO : MOQT event: control message parsed: RequestOk(request_id=20, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.430 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=22, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=24, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=26, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=28, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=30, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=32, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=34, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=36, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=38, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.431 INFO : MOQT event: control message parsed: RequestOk(request_id=40, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.431 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=42, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=44, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=46, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=48, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=50, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=52, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=54, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=56, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=58, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.432 INFO : MOQT event: control message parsed: RequestOk(request_id=60, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.432 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=62, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=64, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=66, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=68, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=70, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=72, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=74, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=76, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=78, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=80, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.433 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.433 INFO : MOQT event: control message parsed: RequestOk(request_id=82, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.434 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.434 INFO : MOQT event: control message parsed: RequestOk(request_id=84, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.434 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.434 INFO : MOQT event: control message parsed: RequestOk(request_id=86, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.434 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.434 INFO : MOQT event: control message parsed: RequestOk(request_id=88, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.434 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.434 INFO : MOQT event: control message parsed: RequestOk(request_id=90, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.434 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.434 INFO : MOQT event: control message parsed: RequestOk(request_id=92, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.434 INFO : deserializing param 33 length 12
+2026-09-20 16:32:41.434 INFO : MOQT event: control message parsed: RequestOk(request_id=94, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1}))
+2026-09-20 16:32:41.434 INFO : MOQT event: handle RequestOk(request_id=0, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.434 INFO : MOQT event: handle RequestOk(request_id=2, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.434 INFO : MOQT event: handle RequestOk(request_id=4, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.434 INFO : MOQT event: handle RequestOk(request_id=6, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.434 INFO : MOQT event: handle RequestOk(request_id=8, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.434 INFO : MOQT event: handle RequestOk(request_id=10, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.434 INFO : MOQT event: handle RequestOk(request_id=12, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=14, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=16, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=18, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=20, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=22, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=24, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=26, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=28, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=30, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=32, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=34, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=36, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=38, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=40, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=42, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=44, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=46, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=48, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=50, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=52, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.435 INFO : MOQT event: handle RequestOk(request_id=54, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=56, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=58, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=60, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=62, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=64, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=66, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=68, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=70, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=72, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=74, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=76, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=78, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=80, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=82, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=84, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=86, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=88, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=90, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=92, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:41.436 INFO : MOQT event: handle RequestOk(request_id=94, parameters={FORWARD=0, SUBSCRIPTION_FILTER=0x040000ff3fffffffffffffff, GROUP_ORDER=1})
+2026-09-20 16:32:42.028 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.028 INFO : MOQT event: control message parsed: RequestUpdate(request_id=16, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.028 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=16, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.061 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.061 INFO : MOQT event: control message parsed: RequestUpdate(request_id=18, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.061 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=18, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.094 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.094 INFO : MOQT event: control message parsed: RequestUpdate(request_id=20, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.095 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=20, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.127 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.127 INFO : MOQT event: control message parsed: RequestUpdate(request_id=22, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.128 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=22, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.160 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.160 INFO : MOQT event: control message parsed: RequestUpdate(request_id=32, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.160 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=32, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.191 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.191 INFO : MOQT event: control message parsed: RequestUpdate(request_id=34, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.191 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=34, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.223 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.223 INFO : MOQT event: control message parsed: RequestUpdate(request_id=36, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.223 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=36, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.256 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.256 INFO : MOQT event: control message parsed: RequestUpdate(request_id=38, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.256 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=38, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.289 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.289 INFO : MOQT event: control message parsed: RequestUpdate(request_id=56, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.289 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=56, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.322 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.322 INFO : MOQT event: control message parsed: RequestUpdate(request_id=58, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.322 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=58, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.354 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.355 INFO : MOQT event: control message parsed: RequestUpdate(request_id=60, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.355 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=60, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.388 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.388 INFO : MOQT event: control message parsed: RequestUpdate(request_id=62, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.388 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=62, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.419 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.419 INFO : MOQT event: control message parsed: RequestUpdate(request_id=64, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.419 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=64, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.450 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.450 INFO : MOQT event: control message parsed: RequestUpdate(request_id=66, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.450 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=66, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.481 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.481 INFO : MOQT event: control message parsed: RequestUpdate(request_id=68, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.481 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=68, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.512 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.512 INFO : MOQT event: control message parsed: RequestUpdate(request_id=70, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.512 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=70, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.543 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.543 INFO : MOQT event: control message parsed: RequestUpdate(request_id=72, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.543 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=72, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.576 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.576 INFO : MOQT event: control message parsed: RequestUpdate(request_id=74, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.577 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=74, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.609 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.609 INFO : MOQT event: control message parsed: RequestUpdate(request_id=76, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.610 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=76, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.642 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.642 INFO : MOQT event: control message parsed: RequestUpdate(request_id=78, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.643 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=78, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.675 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.675 INFO : MOQT event: control message parsed: RequestUpdate(request_id=80, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.676 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=80, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.708 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.708 INFO : MOQT event: control message parsed: RequestUpdate(request_id=82, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.709 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=82, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.741 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.741 INFO : MOQT event: control message parsed: RequestUpdate(request_id=84, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.742 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=84, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:32:42.774 INFO : deserializing param 33 length 12
+2026-09-20 16:32:42.774 INFO : MOQT event: control message parsed: RequestUpdate(request_id=86, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:32:42.775 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=86, existing_request_id=None, parameters={FORWARD=1, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.887 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.887 INFO : MOQT event: control message parsed: RequestUpdate(request_id=16, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.887 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.887 INFO : MOQT event: control message parsed: RequestUpdate(request_id=18, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.887 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.887 INFO : MOQT event: control message parsed: RequestUpdate(request_id=20, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.887 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.887 INFO : MOQT event: control message parsed: RequestUpdate(request_id=22, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.887 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=32, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=34, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=36, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=38, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=56, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=58, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=60, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=62, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=64, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=66, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=68, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=70, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.888 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.888 INFO : MOQT event: control message parsed: RequestUpdate(request_id=72, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.889 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.889 INFO : MOQT event: control message parsed: RequestUpdate(request_id=74, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.889 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.889 INFO : MOQT event: control message parsed: RequestUpdate(request_id=76, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.889 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.889 INFO : MOQT event: control message parsed: RequestUpdate(request_id=78, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.889 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.889 INFO : MOQT event: control message parsed: RequestUpdate(request_id=80, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.889 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.889 INFO : MOQT event: control message parsed: RequestUpdate(request_id=82, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.889 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.889 INFO : MOQT event: control message parsed: RequestUpdate(request_id=84, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.889 INFO : deserializing param 33 length 12
+2026-09-20 16:33:02.889 INFO : MOQT event: control message parsed: RequestUpdate(request_id=86, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe}))
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=16, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=18, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=20, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=22, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=32, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=34, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=36, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=38, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=56, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=58, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=60, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.889 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=62, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=64, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=66, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=68, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=70, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=72, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=74, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=76, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=78, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=80, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=82, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=84, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.890 INFO : MOQT event: handle RequestUpdate: RequestUpdate(request_id=86, existing_request_id=None, parameters={FORWARD=0, SUBSCRIBER_PRIORITY=128, SUBSCRIPTION_FILTER=0x040000ff3ffffffffffffffe})
+2026-09-20 16:33:02.987 INFO : MOQT session: closing: no error (0)
+2026-09-20 16:33:02.987 INFO : MOQT session: closing: no error (0)

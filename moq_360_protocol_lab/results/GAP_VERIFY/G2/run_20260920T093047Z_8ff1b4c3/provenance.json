@@ -1,0 +1,63 @@
+{
+  "binding": {
+    "aiomoqt_version": "0.10.6",
+    "aiopquic_version": "0.3.11",
+    "module_imported": true,
+    "symbols": {
+      "MOQTClient": true,
+      "session.fetch": true,
+      "session.join": true,
+      "session.publish": true,
+      "session.publish.forward": true,
+      "session.subgroup_header": true,
+      "session.subscribe": true,
+      "session.subscribe.forward": true,
+      "session.subscribe.priority": true
+    }
+  },
+  "capability_ledger_sha256": "a333eb95861aca098ed7893a43ff015a797a2a816cd1aa2698287aceeef60152",
+  "clock": {
+    "cross_host_note": "Do not subtract independent host monotonic clocks without captured synchronization uncertainty.",
+    "name": "time.monotonic_ns"
+  },
+  "config_sha256": "6f91772301263b796b8b9fd5f8cd29e415ab81b5c1409a9a00417eb41a188ba9",
+  "git": {
+    "commit": "afe699811407f9208ab6e8569d5443cd586f4a6c",
+    "dirty": true
+  },
+  "protocol": {
+    "aiomoqt_version": "0.10.6",
+    "aiopquic_version": "0.3.11",
+    "claim_scope": "GAP_VERIFY controlled native draft-18 stack",
+    "evaluated_protocol": "draft-ietf-moq-transport-18",
+    "implementation": "aiomoqt",
+    "implementation_version": "0.10.6",
+    "protocol_draft": "draft-ietf-moq-transport-18",
+    "protocol_family": "moqt",
+    "selected_draft": 18,
+    "transport_mode": "raw_quic",
+    "wire_protocol": "moqt-18"
+  },
+  "python": {
+    "executable": "/home/fil/Hoang/moq_360_protocol_lab/.venv/bin/python",
+    "version": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]"
+  },
+  "relay": {
+    "address": null,
+    "build_flags": [],
+    "port": 4433,
+    "relay_commit": "502b6b8f9ddbf4e61f5efe41e92a3d1df40df3a6",
+    "relay_implementation": "moqx",
+    "relay_version": null,
+    "transport_mode": "raw_quic"
+  },
+  "system": {
+    "hostname": "filpc",
+    "kernel": "6.8.0-138-generic",
+    "machine": "x86_64",
+    "memory_total_kib": 16207276,
+    "nvidia": "NVIDIA GeForce GTX 1660, 595.91.07",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "processor": "x86_64"
+  }
+}

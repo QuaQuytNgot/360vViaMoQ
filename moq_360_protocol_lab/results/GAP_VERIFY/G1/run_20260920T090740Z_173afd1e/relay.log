@@ -1,0 +1,86 @@
+I0920 16:07:45.157210 297904 main.cpp:98] moqx v0.3.5-15-g502b6b8f-dirty starting
+W0920 16:07:45.160784 297904 QuicServerWorker.cpp:1383] HostId is already set to 0
+I0920 16:07:45.160971 297910 QuicReuseportSteering.cpp:152] quic reuseport BPF steering: attached for group 0.0.0.0:4433
+W0920 16:07:45.161111 297904 MoQServer.cpp:166] UDP send buffer for fd 18 is 425984 bytes (expected 2097152)
+I0920 16:07:45.161683 297904 main.cpp:222] Admin server listening on 127.0.0.1:8000
+I0920 16:07:46.013159 297909 MoqxRelay.cpp:2782] Updating forward for gap-verify/run_20260920T090740Z_173afd1e/tile_8 forward=1
+I0920 16:07:46.047488 297909 MoqxRelay.cpp:2782] Updating forward for gap-verify/run_20260920T090740Z_173afd1e/tile_9 forward=1
+I0920 16:07:46.080711 297909 MoqxRelay.cpp:2782] Updating forward for gap-verify/run_20260920T090740Z_173afd1e/tile_10 forward=1
+I0920 16:07:46.113844 297909 MoqxRelay.cpp:2782] Updating forward for gap-verify/run_20260920T090740Z_173afd1e/tile_11 forward=1
+I0920 16:07:46.146793 297909 MoqxRelay.cpp:2782] Updating forward for gap-verify/run_20260920T090740Z_173afd1e/tile_16 forward=1
+I0920 16:07:46.179896 297909 MoqxRelay.cpp:2782] Updating forward for gap-verify/run_20260920T090740Z_173afd1e/tile_17 forward=1
+I0920 16:07:46.213208 297909 MoqxRelay.cpp:2782] Updating forward for gap-verify/run_20260920T090740Z_173afd1e/tile_18 forward=1
+I0920 16:07:46.246244 297909 MoqxRelay.cpp:2782] Updating forward for gap-verify/run_20260920T090740Z_173afd1e/tile_19 forward=1
+I0920 16:08:06.761074 297909 MoqxRelay.cpp:2746] Last subscriber removed for gap-verify/run_20260920T090740Z_173afd1e/tile_8
+I0920 16:08:06.761133 297909 MoqxRelay.cpp:2746] Last subscriber removed for gap-verify/run_20260920T090740Z_173afd1e/tile_9
+I0920 16:08:06.761149 297909 MoqxRelay.cpp:2746] Last subscriber removed for gap-verify/run_20260920T090740Z_173afd1e/tile_10
+I0920 16:08:06.761223 297909 MoqxRelay.cpp:2746] Last subscriber removed for gap-verify/run_20260920T090740Z_173afd1e/tile_11
+I0920 16:08:06.761244 297909 MoqxRelay.cpp:2746] Last subscriber removed for gap-verify/run_20260920T090740Z_173afd1e/tile_16
+I0920 16:08:06.761277 297909 MoqxRelay.cpp:2746] Last subscriber removed for gap-verify/run_20260920T090740Z_173afd1e/tile_17
+I0920 16:08:06.761294 297909 MoqxRelay.cpp:2746] Last subscriber removed for gap-verify/run_20260920T090740Z_173afd1e/tile_18
+I0920 16:08:06.761306 297909 MoqxRelay.cpp:2746] Last subscriber removed for gap-verify/run_20260920T090740Z_173afd1e/tile_19
+I0920 16:08:06.791450 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_47
+I0920 16:08:06.791494 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_46
+I0920 16:08:06.791514 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_45
+I0920 16:08:06.791531 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_44
+I0920 16:08:06.791548 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_43
+I0920 16:08:06.791567 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_42
+I0920 16:08:06.791587 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_41
+I0920 16:08:06.791609 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_40
+I0920 16:08:06.791627 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_39
+I0920 16:08:06.791645 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_38
+I0920 16:08:06.791701 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_37
+I0920 16:08:06.791723 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_36
+I0920 16:08:06.791743 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_35
+I0920 16:08:06.791760 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_34
+I0920 16:08:06.791776 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_33
+I0920 16:08:06.791796 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_32
+I0920 16:08:06.791830 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_31
+I0920 16:08:06.791851 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_30
+I0920 16:08:06.791871 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_29
+I0920 16:08:06.791890 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_28
+I0920 16:08:06.791938 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_27
+I0920 16:08:06.791957 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_26
+I0920 16:08:06.791975 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_25
+I0920 16:08:06.791993 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_24
+I0920 16:08:06.792011 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_23
+I0920 16:08:06.792028 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_22
+I0920 16:08:06.792047 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_21
+I0920 16:08:06.792064 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_20
+E0920 16:08:06.792065 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792082 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_19
+I0920 16:08:06.792101 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_18
+E0920 16:08:06.792103 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+E0920 16:08:06.792138 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792147 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_17
+I0920 16:08:06.792165 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_16
+E0920 16:08:06.792166 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792189 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_15
+I0920 16:08:06.792210 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_14
+E0920 16:08:06.792209 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792231 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_13
+I0920 16:08:06.792251 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_12
+E0920 16:08:06.792253 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792270 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_11
+E0920 16:08:06.792290 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792290 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_10
+I0920 16:08:06.792328 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_9
+E0920 16:08:06.792344 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792349 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_8
+E0920 16:08:06.792387 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792407 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_7
+I0920 16:08:06.792427 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_6
+E0920 16:08:06.792432 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792448 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_5
+I0920 16:08:06.792466 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_4
+E0920 16:08:06.792471 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792487 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_3
+I0920 16:08:06.792504 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_2
+E0920 16:08:06.792509 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.792524 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_1
+I0920 16:08:06.792549 297909 MoqxRelay.cpp:2739] Publisher terminated for gap-verify/run_20260920T090740Z_173afd1e/tile_0
+E0920 16:08:06.792548 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+E0920 16:08:06.792600 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+E0920 16:08:06.792665 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+E0920 16:08:06.792699 297910 MoqxRelay.cpp:52] requestUpdate failed: Session closed
+I0920 16:08:06.818370 297904 main.cpp:65] Received signal 15, shutting down

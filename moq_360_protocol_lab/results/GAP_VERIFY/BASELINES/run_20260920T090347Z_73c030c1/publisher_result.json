@@ -1,0 +1,22 @@
+{
+  "media_track_count": 48,
+  "protocol_negotiation_publisher": {
+    "alpn": "moqt-18",
+    "backend": "moqt18",
+    "negotiated_draft": 18,
+    "reason": null,
+    "relay": {
+      "address": "10.253.1.1",
+      "commit": null,
+      "implementation": null,
+      "path": "/moq-relay",
+      "port": 4433,
+      "version": null
+    },
+    "requested_draft": 18,
+    "success": true,
+    "transport": "raw_quic"
+  },
+  "published_object_count": 2880,
+  "published_track_count": 48
+}

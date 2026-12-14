@@ -1,0 +1,41 @@
+{
+  "run_id": "run_20260920T091505Z_526b33dc",
+  "family": "G2",
+  "condition": {
+    "capacity_ratio": 0.8,
+    "family": "G2",
+    "group_ms": 500,
+    "name": "overlap_0",
+    "rep": 3,
+    "sequence": [
+      [
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        28,
+        29,
+        30,
+        31,
+        36,
+        37,
+        38,
+        39
+      ]
+    ],
+    "switch_ms": [
+      2000
+    ]
+  },
+  "status": "INVALID",
+  "valid": false,
+  "g1": {},
+  "transitions": [],
+  "reason": "run script exited before complete finalization (exit 1)"
+}

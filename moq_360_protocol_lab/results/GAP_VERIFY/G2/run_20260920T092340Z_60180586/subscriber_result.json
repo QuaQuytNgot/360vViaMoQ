@@ -1,0 +1,26 @@
+{
+  "duplicate_objects": 0,
+  "expected_objects": 1920,
+  "integrity_passed": true,
+  "malformed_objects": 0,
+  "missing_objects": 0,
+  "protocol_negotiation_subscriber": {
+    "alpn": "moqt-18",
+    "backend": "moqt18",
+    "negotiated_draft": 18,
+    "reason": null,
+    "relay": {
+      "address": "10.253.2.1",
+      "commit": null,
+      "implementation": null,
+      "path": "/moq-relay",
+      "port": 4433,
+      "version": null
+    },
+    "requested_draft": 18,
+    "success": true,
+    "transport": "raw_quic"
+  },
+  "received_objects": 1920,
+  "unexpected_objects": 0
+}

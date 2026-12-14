@@ -1,0 +1,25 @@
+I0920 15:10:22.366195    25 main.cpp:98] moqx v0.3.5-15-g502b6b8f-dirty starting
+W0920 15:10:22.373501    25 QuicServerWorker.cpp:1383] HostId is already set to 0
+F0920 15:10:22.373751    25 QuicServer.cpp:356] Check failed: initialized_ Quic server is not initialized. Consider calling waitUntilInitialized() prior to: start
+terminate called after throwing an instance of 'folly::AsyncSocketException'
+*** Aborted at 1789891822 (Unix time, try 'date -d @1789891822') ***
+  what():  AsyncSocketException: error creating async udp socket, type = Socket not open, errno = 1 (Operation not permitted)
+*** Signal 6 (SIGABRT) (0x3e800000019) received by PID 25 (pthread TID 0x77d9f86d2740) (linux TID 25) (maybe from PID 25, UID 1000) (code: sent by tkill or tgkill), stack trace: ***
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0xbd2c03)[0x607f54508c03]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0xbd1c0a)[0x607f54507c0a]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0xbd0843)[0x607f54506843]
+/lib/x86_64-linux-gnu/libc.so.6(+0x4251f)[0x77d9f804251f]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x12c)[0x77d9f80969bc]
+/lib/x86_64-linux-gnu/libc.so.6(raise+0x15)[0x77d9f8042475]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xd2)[0x77d9f80287f2]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0x19c0d6)[0x607f53ad20d6]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0xc17708)[0x607f5454d708]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0xc177e2)[0x607f5454d7e2]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0x49a3ee)[0x607f53dd03ee]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0x467f6f)[0x607f53d9df6f]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0x1e87cd)[0x607f53b1e7cd]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0x1a8bf1)[0x607f53adebf1]
+/lib/x86_64-linux-gnu/libc.so.6(+0x29d8f)[0x77d9f8029d8f]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x7f)[0x77d9f8029e3f]
+/home/fil/Hoang/moq_360_protocol_lab/.relay-src/moqx/build/gap/moqx(+0x1b5764)[0x607f53aeb764]
+(safe mode, symbolizer not available)

@@ -1,0 +1,308 @@
+{
+  "acked_updates": 8,
+  "artifacts_complete": true,
+  "clock_alignment": {
+    "comparable": true,
+    "realtime_minus_monotonic_spread_ns": 189,
+    "reason": "same-host CLOCK_MONOTONIC offset check",
+    "sources": [
+      {
+        "label": "clock_runner_before",
+        "monotonic_timestamp_ns": 492338664067950,
+        "realtime_timestamp_ns": 1789896278729881919,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 404
+      },
+      {
+        "label": "clock_runner_after",
+        "monotonic_timestamp_ns": 492360870444195,
+        "realtime_timestamp_ns": 1789896300936258119,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 350
+      },
+      {
+        "label": "clock_publisher",
+        "monotonic_timestamp_ns": 492338872655525,
+        "realtime_timestamp_ns": 1789896278938469431,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 389
+      },
+      {
+        "label": "clock_subscriber",
+        "monotonic_timestamp_ns": 492339380430401,
+        "realtime_timestamp_ns": 1789896279446244404,
+        "source": "python_CLOCK_MONOTONIC",
+        "uncertainty_ns": 456
+      },
+      {
+        "label": "relay",
+        "monotonic_timestamp_ns": 492338932345965,
+        "realtime_timestamp_ns": 1789896278998159779,
+        "source": "C++_CLOCK_MONOTONIC",
+        "uncertainty_ns": 1000000
+      }
+    ],
+    "tolerance_ns": 5000000
+  },
+  "condition": {
+    "capacity_ratio": 0.8,
+    "family": "G2",
+    "group_ms": 500,
+    "name": "overlap_50",
+    "rep": 3,
+    "sequence": [
+      [
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        8,
+        9,
+        10,
+        11,
+        28,
+        29,
+        30,
+        31
+      ]
+    ],
+    "switch_ms": [
+      2000
+    ]
+  },
+  "control_ms": {
+    "max": 152.299149,
+    "mean": 151.140804625,
+    "median": 151.0945485,
+    "min": 150.316483,
+    "n": 8,
+    "p95": 152.299149,
+    "stddev": 0.640521096583294
+  },
+  "control_update_count": 8,
+  "failed_updates": 0,
+  "family": "G2",
+  "g1": {
+    "aggregate_goodput_mbps": 8.0,
+    "complete_groups": 16,
+    "cross_track_skew_ms": {
+      "max": 6181.427418,
+      "mean": 418.94938037500003,
+      "median": 41.293431,
+      "min": 1.571449,
+      "n": 16,
+      "p95": 6181.427418,
+      "stddev": 1536.7197002724363
+    },
+    "total_groups": 16,
+    "viewport_completion_latency_ms": {
+      "max": 6777.096926,
+      "mean": 981.3054836250001,
+      "median": 558.5278995000001,
+      "min": 545.884733,
+      "n": 16,
+      "p95": 6777.096926,
+      "stddev": 1546.762009368747
+    },
+    "viewport_coverage_at_deadline": {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "n": 16,
+      "p95": 0.0,
+      "stddev": 0.0
+    },
+    "viewport_deadline_miss_ratio": 1.0,
+    "weakest_track_goodput_mbps": 0.431655
+  },
+  "guard_bytes": 0,
+  "guard_bytes_never_used": 0,
+  "guard_bytes_potentially_used_after_switch": 0,
+  "instrumentation_available": true,
+  "intended_updates": 8,
+  "max_concurrent_unresolved_epochs": 1,
+  "monitor_peak_relay_cpu_percent": 4.7,
+  "monitor_peak_relay_rss_bytes": 31604736,
+  "monitor_samples": 35,
+  "non_required_bytes": 2054678,
+  "old_state_object_count_status": "unsupported: JIT scheduler byte ranges lack Object boundaries",
+  "overfetch_ratio": 0.25683475,
+  "overlapping_update_count": 0,
+  "peak_outstanding_updates": 8,
+  "protocol_negotiation": {
+    "publisher": {
+      "alpn": "moqt-18",
+      "backend": "moqt18",
+      "negotiated_draft": 18,
+      "reason": null,
+      "relay": {
+        "address": "10.253.1.1",
+        "commit": null,
+        "implementation": null,
+        "path": "/moq-relay",
+        "port": 4433,
+        "version": null
+      },
+      "requested_draft": 18,
+      "success": true,
+      "transport": "raw_quic"
+    },
+    "subscriber": {
+      "alpn": "moqt-18",
+      "backend": "moqt18",
+      "negotiated_draft": 18,
+      "reason": null,
+      "relay": {
+        "address": "10.253.2.1",
+        "commit": null,
+        "implementation": null,
+        "path": "/moq-relay",
+        "port": 4433,
+        "version": null
+      },
+      "requested_draft": 18,
+      "success": true,
+      "transport": "raw_quic"
+    }
+  },
+  "received_object_count": 1920,
+  "receiver_effect_ms": null,
+  "relay_apply_ms": {
+    "max": 0.409834,
+    "mean": 0.244988375,
+    "median": 0.2247615,
+    "min": 0.152519,
+    "n": 8,
+    "p95": 0.409834,
+    "stddev": 0.08030381911917389
+  },
+  "relay_receive_ms": {
+    "max": 0.407405,
+    "mean": 0.241324125,
+    "median": 0.2223705,
+    "min": 0.147105,
+    "n": 8,
+    "p95": 0.407405,
+    "stddev": 0.08117965066872627
+  },
+  "relay_subgroup_stream_count": 1920,
+  "resource_errors": [],
+  "resource_health": {
+    "publisher": {
+      "cpu_percent": {
+        "max": 17.0,
+        "mean": 4.648571428571429,
+        "median": 4.2,
+        "min": 1.6,
+        "n": 35,
+        "p95": 15.0,
+        "stddev": 3.263286995776915
+      },
+      "rss_bytes": {
+        "max": 43126784,
+        "mean": 42796646.4,
+        "median": 42999808,
+        "min": 42496000,
+        "n": 35,
+        "p95": 43122688,
+        "stddev": 297753.1328019316
+      }
+    },
+    "relay": {
+      "cpu_percent": {
+        "max": 4.7,
+        "mean": 2.0542857142857143,
+        "median": 1.5,
+        "min": 0.2,
+        "n": 35,
+        "p95": 4.6,
+        "stddev": 1.6756636713540694
+      },
+      "rss_bytes": {
+        "max": 31604736,
+        "mean": 27456658.285714287,
+        "median": 25255936,
+        "min": 24780800,
+        "n": 35,
+        "p95": 31604736,
+        "stddev": 2694588.39201979
+      }
+    },
+    "subscriber": {
+      "cpu_percent": {
+        "max": 17.0,
+        "mean": 5.077142857142857,
+        "median": 5.1,
+        "min": 0.0,
+        "n": 35,
+        "p95": 9.4,
+        "stddev": 3.306240597832575
+      },
+      "rss_bytes": {
+        "max": 43511808,
+        "mean": 41983414.85714286,
+        "median": 42209280,
+        "min": 22122496,
+        "n": 35,
+        "p95": 43470848,
+        "stddev": 3490860.6795457555
+      }
+    }
+  },
+  "run_id": "run_20260920T092434Z_813f4d50",
+  "scheduler_effect_ms": {
+    "max": 6565.023499,
+    "mean": 3301.659155625,
+    "median": 3320.389478,
+    "min": 9.847611,
+    "n": 8,
+    "p95": 6565.023499,
+    "stddev": 3473.4277533051036
+  },
+  "sent_updates": 8,
+  "status": "VALID",
+  "transitions": [
+    {
+      "changed_tracks": 8,
+      "first_ack_ns": 492351592018447,
+      "first_complete_new_group_ns": 492352541294279,
+      "first_receiver_new_object_ns": 492351448188477,
+      "first_relay_update_received_ns": 492351441874390,
+      "first_scheduler_effect_ns": 492351452538087,
+      "first_send_ns": 492351441701964,
+      "last_ack_ns": 492351595393062,
+      "last_relay_update_received_ns": 492351443314232,
+      "last_scheduler_effect_ns": 492358007307627,
+      "last_send_ns": 492351443093913,
+      "mixed_epoch_window_ms": 6554.76954,
+      "old_state_bytes_after_all_acks": 539468,
+      "old_state_bytes_after_last_scheduler_effect": 0,
+      "old_state_bytes_after_switch": 550373,
+      "old_state_objects_after_all_acks": null,
+      "old_state_objects_after_last_scheduler_effect": null,
+      "old_state_objects_after_switch": null,
+      "old_viewport_bytes_after_all_acks": 1679140,
+      "old_viewport_bytes_after_scheduler_effect": 1679140,
+      "old_viewport_bytes_after_switch": 1725544,
+      "relay_apply_spread_ms": 1.434745,
+      "scheduler_effect_spread_ms": 6554.76954,
+      "sent_tracks": 8,
+      "stale_bytes": 1721228,
+      "switch_ns": 492351441449199,
+      "transition": 0,
+      "transition_latency_ms": 1099.84508,
+      "update_send_spread_ms": 1.391949
+    }
+  ],
+  "update_overlap_rejected": 0,
+  "useful_required_bytes": 5945322,
+  "valid": true,
+  "wire_throughput_mbps": 3.0930209721232367
+}
